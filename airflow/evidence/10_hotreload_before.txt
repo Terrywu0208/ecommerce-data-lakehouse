@@ -1,0 +1,8 @@
+=== HOT-RELOAD BEFORE ===
+2026-12-05T20:04:46Z
+scheduler_pid=1839
+2026-12-05T20:04:59.078731Z [info     ] Filling up the DagBag from airflow/dags-live [airflow.dag_processing.dagbag.DagBag] loc=dagbag.py:583
+dags parsed: ['build_gold', 'ingest_orders']
+description: Land a small orders batch and publish the silver/orders asset event
+task_ids: ['ingest_batch']
+import_errors: {}

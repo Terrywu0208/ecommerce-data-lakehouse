@@ -1,0 +1,9 @@
+=== sync after edit ===
+2026-12-05T20:05:10Z
+sync_dags: pulling latest DAGs into /home/hatch/workspace/lakehouse-repro/airflow/dags-live
+sync_dags: live DAGs now at commit ea2c3e2
+__pycache__
+build_gold.py
+ingest_orders.py
+scripts
+shared_assets.py

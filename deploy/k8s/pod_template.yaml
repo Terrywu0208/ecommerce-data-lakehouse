@@ -1,0 +1,48 @@
+# =============================================================================
+# DEPLOY ARTIFACT ONLY -- NOT EXECUTED IN THIS SANDBOX.
+#
+# KubernetesExecutor worker pod template, referenced from values.yaml via
+# config.kubernetes_executor.pod_template_file. Airflow clones this pod spec
+# for every task instance, overriding the container args with the task's
+# `airflow tasks run ...` command. Ship it to the cluster as the
+# `lakehouse-pod-template` ConfigMap.
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lakehouse-airflow-worker
+  labels:
+    app: lakehouse-airflow
+    component: worker
+spec:
+  restartPolicy: Never
+  serviceAccountName: lakehouse-airflow-worker
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 50000 # airflow user in the official image
+  containers:
+    - name: base
+      # Same ECR placeholder image as values.yaml (defaultAirflowRepository).
+      image: 123456789012.dkr.ecr.us-west-2.amazonaws.com/lakehouse-airflow:3.4.0-phase2
+      imagePullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 250m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 1Gi
+      env:
+        # In production the Spark jobs these tasks launch read/write the real
+        # lakehouse buckets; the sandbox equivalent is airflow/data/landing.
+        - name: LAKEHOUSE_ENV
+          value: production
+      volumeMounts:
+        - name: dags
+          mountPath: /opt/airflow/dags
+          readOnly: true
+  volumes:
+    # Populated by the git-sync sidecar in the scheduler namespace and shared
+    # with task pods via the chart's dags volume.
+    - name: dags
+      emptyDir: {}

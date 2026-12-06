@@ -1,0 +1,16 @@
+=== post-hotreload execution ===
+2026-12-05T20:09:04Z
+2026-12-05T20:09:09.462936Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id        | run_id                                   | state   | run_after                        | logical_date | start_date                       | end_date                        
+==============+==========================================+=========+==================================+==============+==================================+=================================
+hot_reload_marker
+ingest_batch
+airflow/data/gold_triggered/:
+gold_triggered_20261205T195937228192.txt
+gold_triggered_20261205T200819040943.txt
+
+airflow/data/landing/:
+orders_batch_20261205T195932635185.csv
+orders_batch_20261205T200817846283.csv

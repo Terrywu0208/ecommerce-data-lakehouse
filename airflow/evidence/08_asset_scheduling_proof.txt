@@ -1,0 +1,48 @@
+=== asset scheduling evidence ===
+2026-12-05T20:01:43Z
+--- airflow dags list-runs ingest_orders ---
+2026-12-05T20:02:02.740844Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id        | run_id                                   | state   | run_after                        | logical_date | start_date                       | end_date                        
+==============+==========================================+=========+==================================+==============+==================================+=================================
+ingest_orders | manual__2026-12-05T19:59:05.514597+00:00 | success | 2026-12-05T19:59:05.514597+00:00 |              | 2026-12-05T19:59:06.124273+00:00 | 2026-12-05T19:59:34.012421+00:00
+ingest_orders | manual__2026-12-05T19:56:22.520419+00:00 | failed  | 2026-12-05T19:56:22.520419+00:00 |              | 2026-12-05T19:56:24.690850+00:00 | 2026-12-05T19:56:57.544752+00:00
+ingest_orders | manual__2026-12-05T19:51:58.706564+00:00 | failed  | 2026-12-05T19:51:58.706564+00:00 |              | 2026-12-05T19:52:00.000935+00:00 | 2026-12-05T19:52:09.492081+00:00
+ingest_orders | manual__2026-12-05T19:49:02.112580+00:00 | failed  | 2026-12-05T19:49:02.112580+00:00 |              | 2026-12-05T19:49:04.426063+00:00 | 2026-12-05T19:49:44.516796+00:00
+                                                                                                                                                                                          
+--- airflow dags list-runs build_gold ---
+2026-12-05T20:02:18.285433Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id     | run_id                                                    | state   | run_after                        | logical_date | start_date                       | end_date                        
+===========+===========================================================+=========+==================================+==============+==================================+=================================
+build_gold | asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6 | success | 2026-12-05T19:59:32.805212+00:00 |              | 2026-12-05T19:59:33.909080+00:00 | 2026-12-05T19:59:37.490068+00:00
+           | c                                                         |         |                                  |              |                                  |                                 
+                                                                                                                                                                                                        
+--- airflow assets list-events ---
+Usage: airflow assets [-h] COMMAND ...
+
+Manage assets
+
+Positional Arguments:
+  COMMAND
+    details    Show asset details
+    list       List assets
+    materialize
+               Materialize an asset
+
+Options:
+  -h, --help   show this help message and exit
+--- marker files ---
+airflow/data/gold_triggered/:
+total 4
+-rw-rw---- 1 root nogroup 166 Dec  5 19:59 gold_triggered_20261205T195937228192.txt
+
+airflow/data/landing/:
+total 4
+-rw-rw---- 1 root nogroup 199 Dec  5 19:59 orders_batch_20261205T195932635185.csv
+dag_id=build_gold
+run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c
+consumed_asset=delta://silver/orders
+recorded_at=2026-12-05T19:59:37.228192+00:00

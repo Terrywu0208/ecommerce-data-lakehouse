@@ -1,0 +1,6 @@
+pyspark==3.5.3
+delta-spark==3.2.0
+databricks-labs-dqx==0.17.2
+pandas
+pytest
+boto3  # Phase 2: local MinIO bucket management for the S3A smoke test

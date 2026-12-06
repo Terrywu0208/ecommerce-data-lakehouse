@@ -1,0 +1,16 @@
+[core]
+dags_folder = /home/hatch/workspace/lakehouse-repro/airflow/dags-live
+executor = LocalExecutor
+load_examples = False
+
+[database]
+sql_alchemy_conn = sqlite:////home/hatch/workspace/lakehouse-repro/airflow/airflow.db
+
+[api]
+base_url = http://127.0.0.1:8080
+
+[api_auth]
+jwt_secret = <generate-a-random-value-and-paste-here>
+
+[dag_processor]
+refresh_interval = 30

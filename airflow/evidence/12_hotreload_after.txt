@@ -1,0 +1,9 @@
+=== HOT-RELOAD AFTER (scheduler-side serialized DAG, newest row) ===
+2026-12-05T20:07:50Z
+scheduler_pid_after=1839
+scheduler_pid=1839
+serialized_at=2026-12-05 19:46:43.519546 task_ids=['ingest_batch'] description='Land a small orders batch and publish the silver/orders asset event'
+serialized_at=2026-12-05 20:05:12.976746 task_ids=['hot_reload_marker', 'ingest_batch'] description='Land a small orders batch and publish the silver/orders asset event [hot-reload v2]'
+--- airflow dags details ingest_orders ---
+dag_id                          | ingest_orders                                                                                                                                                         
+description                     | Land a small orders batch and publish the silver/orders asset event                                                                                                   

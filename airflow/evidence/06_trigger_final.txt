@@ -1,0 +1,3 @@
+2026-12-05T19:58:57Z
+2026-12-05T19:59:05.530267Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=None partition_key=None run_after=datetime.datetime(2026, 12, 5, 19, 59, 5, 514597, tzinfo=Timezone('UTC')) run_id=manual__2026-12-05T19:59:05.514597+00:00
+{}   | ingest_orders | manual__2026-12-05T19:59:0 | None                | None              | None     | None                     | None         | manual   | None       | queued | root                

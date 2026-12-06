@@ -1,0 +1,28 @@
+=== unpause + trigger ===
+2026-12-05T19:47:30Z
+2026-12-05T19:47:45.119995Z [warning  ] The dag_dir_list_interval option in [scheduler] has been moved to the refresh_interval option in [dag_processor] - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/dag_processing/bundles/base.py lineno=310
+2026-12-05T19:47:53.550543Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id        | is_paused
+==============+==========
+ingest_orders | True     
+                         
+2026-12-05T19:48:09.287840Z [warning  ] The dag_dir_list_interval option in [scheduler] has been moved to the refresh_interval option in [dag_processor] - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/dag_processing/bundles/base.py lineno=310
+2026-12-05T19:48:21.982810Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id     | is_paused
+===========+==========
+build_gold | True     
+                      
+2026-12-05T19:48:47.391215Z [warning  ] The dag_dir_list_interval option in [scheduler] has been moved to the refresh_interval option in [dag_processor] - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/dag_processing/bundles/base.py lineno=310
+2026-12-05T19:48:57.707655Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+2026-12-05T19:49:02.202894Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=None partition_key=None run_after=datetime.datetime(2026, 12, 5, 19, 49, 2, 112580, tzinfo=Timezone('UTC')) run_id=manual__2026-12-05T19:49:02.112580+00:00
+conf | dag_id        | dag_run_id                 | data_interval_start | data_interval_end | end_date | last_scheduling_decision | logical_date | run_type | start_date | state  | triggering_user_name
+=====+===============+============================+=====================+===================+==========+==========================+==============+==========+============+========+=====================
+{}   | ingest_orders | manual__2026-12-05T19:49:0 | None                | None              | None     | None                     | None         | manual   | None       | queued | root                
+     |               | 2.112580+00:00             |                     |                   |          |                          |              |          |            |        |                     
+                                                                                                                                                                                                        

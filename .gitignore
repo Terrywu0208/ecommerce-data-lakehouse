@@ -1,0 +1,12 @@
+.venv/
+.tmp/
+__pycache__/
+.pytest_cache/
+data/
+*.log
+.venv-airflow/
+# Large binaries fetched by curl (see README "Fetching the jars and MinIO"):
+infra/minio/
+infra/jars/*.jar
+airflow/airflow.db
+airflow/logs/

@@ -1,0 +1,90 @@
+# =============================================================================
+# DEPLOY ARTIFACT ONLY -- NOT EXECUTED IN THIS SANDBOX.
+#
+# Helm values for the official Apache Airflow chart
+# (https://airflow.apache.org/docs/helm-chart/), production shape for the
+# lakehouse-repro Phase 2 orchestration layer:
+#   * KubernetesExecutor (one pod per task)
+#   * DAGs delivered by a git-sync sidecar polling the DAG git repo
+#   * Airflow image pulled from a container registry (AWS ECR placeholder)
+# The local proof in airflow/PHASE2.md used LocalExecutor + a shell GitSync
+# stand-in instead; nothing in this file was applied to any cluster.
+# =============================================================================
+
+# --- Image: ECR-style placeholder, replace account/region/tag before use ---
+defaultAirflowRepository: 123456789012.dkr.ecr.us-west-2.amazonaws.com/lakehouse-airflow
+defaultAirflowTag: "3.4.0-phase2"
+airflowVersion: "3.4.0"
+
+executor: KubernetesExecutor
+
+# --- Metadata DB: external Postgres in production (not the sandbox sqlite) ---
+postgresql:
+  enabled: false
+data:
+  metadataSecretName: lakehouse-airflow-metadata
+  resultBackendSecretName: lakehouse-airflow-result-backend
+
+# --- DAG delivery: git-sync sidecar -----------------------------------------
+dags:
+  persistence:
+    enabled: false # DAGs come from git-sync, not a PVC
+  gitSync:
+    enabled: true
+    repo: https://github.com/example-org/lakehouse-dags.git # placeholder repo
+    branch: main
+    rev: HEAD
+    depth: 1
+    # How often the sidecar polls the repo for new DAG commits. This poll is
+    # what makes DAG hot-reload work in production: new commits appear in the
+    # shared emptyDir volume and the scheduler/dag-processor re-parse them
+    # without any component restart.
+    wait: 60
+    subPath: ""
+
+# --- Worker pod template for the KubernetesExecutor --------------------------
+workers:
+  enabled: false # KubernetesExecutor launches task pods from the template below
+kubernetesExecutorNamespace: airflow
+
+# Pod template file (mounted into scheduler/dag-processor) that every task
+# pod is built from. See pod_template.yaml in this directory.
+config:
+  kubernetes_executor:
+    worker_container_repository: 123456789012.dkr.ecr.us-west-2.amazonaws.com/lakehouse-airflow
+    worker_container_tag: "3.4.0-phase2"
+    pod_template_file: /opt/airflow/pod_templates/pod_template.yaml
+    delete_worker_pods: "True"
+    worker_pods_creation_batch_size: "8"
+
+extraVolumes:
+  - name: pod-template
+    configMap:
+      name: lakehouse-pod-template
+extraVolumeMounts:
+  - name: pod-template
+    mountPath: /opt/airflow/pod_templates
+
+# --- Component sizing (starting point only) ----------------------------------
+scheduler:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+
+dagProcessor:
+  enabled: true
+  replicas: 1
+
+apiServer:
+  replicas: 1
+  service:
+    type: ClusterIP
+
+triggerer:
+  enabled: true
+  replicas: 1

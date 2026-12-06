@@ -1,0 +1,11 @@
+=== airflow dags list ===
+2026-12-05T19:47:02Z
+2026-12-05T19:47:13.990324Z [warning  ] The dag_dir_list_interval option in [scheduler] has been moved to the refresh_interval option in [dag_processor] - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/dag_processing/bundles/base.py lineno=310
+2026-12-05T19:47:20.898281Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+dag_id        | fileloc                                                                  | owners  | is_paused | bundle_name | bundle_version
+==============+==========================================================================+=========+===========+=============+===============
+build_gold    | /home/hatch/workspace/lakehouse-repro/airflow/dags-live/build_gold.py    | airflow | True      | dags-folder | None          
+ingest_orders | /home/hatch/workspace/lakehouse-repro/airflow/dags-live/ingest_orders.py | airflow | True      | dags-folder | None          
+                                                                                                                                             

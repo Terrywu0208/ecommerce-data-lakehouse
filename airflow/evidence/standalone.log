@@ -1,0 +1,734 @@
+standalone | Starting Airflow Standalone
+standalone | Password for the admin user has been previously generated in /home/hatch/workspace/lakehouse-repro/airflow/simple_auth_manager_passwords.json.generated. Not echoing it here.
+standalone | Checking database is initialized
+2026-12-05T19:58:15.195735Z [info     ] Migrating the Airflow database [airflow.utils.db] loc=db.py:1237
+standalone | Database ready
+scheduler  | ____________       _____________
+scheduler  | ____    |__( )_________  __/__  /________      __
+scheduler  | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+scheduler  | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+scheduler  | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+scheduler  | 2026-12-05T19:58:32.214348Z [info     ] Loaded executor: :LocalExecutor: [airflow.executors.executor_loader] loc=executor_loader.py:412
+scheduler  | 2026-12-05T19:58:33.908995Z [info     ] Starting log server on http://[::]:8793 [airflow.utils.serve_logs.core] loc=core.py:50
+dag-processor | 2026-12-05T19:58:34.183176Z [info     ] Starting the Dag Processor Job [airflow.jobs.dag_processor_job_runner.DagProcessorJobRunner] loc=dag_processor_job_runner.py:59
+dag-processor | 2026-12-05T19:58:34.184211Z [info     ] Processing files using up to 2 processes at a time  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:364
+dag-processor | 2026-12-05T19:58:34.184448Z [info     ] Process each file at most once every 30 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:365
+dag-processor | 2026-12-05T19:58:34.187576Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+dag-processor | 2026-12-05T19:58:34.285390Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+dag-processor | 2026-12-05T19:58:34.286132Z [info     ] Checking for new files in bundle dags-folder every 30 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:425
+dag-processor | 2026-12-05T19:58:34.307917Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T19:58:34.308321Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T19:58:34.404827Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T19:58:34.495156Z [info     ] Adding 4 new files to the front of the queue [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1555
+scheduler  | 2026-12-05T19:58:34.602697Z [warning  ] ASGI app factory detected. Using it, but please consider setting the --factory flag explicitly. [uvicorn.error] loc=config.py:521
+scheduler  | 2026-12-05T19:58:34.611477Z [info     ] Started server process [14797] [uvicorn.error] loc=server.py:103
+scheduler  | 2026-12-05T19:58:34.612312Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+scheduler  | 2026-12-05T19:58:34.617994Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+scheduler  | 2026-12-05T19:58:34.622548Z [info     ] Uvicorn running on http://:8793 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+scheduler  | 2026-12-05T19:58:34.683656Z [info     ] Starting the scheduler         [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1845
+scheduler  | 2026-12-05T19:58:34.786458Z [info     ] Worker starting up pid=14803   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:34.795439Z [info     ] Worker starting up pid=14804   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:34.805163Z [info     ] Worker starting up pid=14805   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:34.820567Z [info     ] Worker starting up pid=14806   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:34.891328Z [info     ] Worker starting up pid=14807   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | ____________       _____________
+triggerer  | ____    |__( )_________  __/__  /________      __
+triggerer  | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+triggerer  | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+triggerer  | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+scheduler  | 2026-12-05T19:58:34.912188Z [info     ] Worker starting up pid=14808   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:34.919687Z [info     ] Worker starting up pid=14809   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.007958Z [info     ] Worker starting up pid=14810   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.010192Z [info     ] Worker starting up pid=14813   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.007336Z [info     ] Worker starting up pid=14812   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.098744Z [info     ] Worker starting up pid=14815   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T19:58:35.092414Z [info     ] Starting log server on http://[::]:8794 [airflow.utils.serve_logs.core] loc=core.py:50
+scheduler  | 2026-12-05T19:58:35.098266Z [info     ] Worker starting up pid=14814   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.104852Z [info     ] Worker starting up pid=14816   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.184565Z [info     ] Worker starting up pid=14817   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.290502Z [info     ] Worker starting up pid=14819   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.215448Z [info     ] Worker starting up pid=14818   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.312012Z [info     ] Worker starting up pid=14821   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.322381Z [info     ] Worker starting up pid=14822   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.388828Z [info     ] Worker starting up pid=14820   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.493096Z [info     ] Worker starting up pid=14823   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.500912Z [info     ] Worker starting up pid=14824   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.504130Z [info     ] Worker starting up pid=14825   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.583126Z [info     ] Worker starting up pid=14826   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.612324Z [info     ] Worker starting up pid=14827   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T19:58:35.637590Z [warning  ] ASGI app factory detected. Using it, but please consider setting the --factory flag explicitly. [uvicorn.error] loc=config.py:521
+scheduler  | 2026-12-05T19:58:35.639288Z [info     ] Worker starting up pid=14828   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.683906Z [info     ] Worker starting up pid=14829   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T19:58:35.690325Z [info     ] Started server process [14811] [uvicorn.error] loc=server.py:103
+triggerer  | 2026-12-05T19:58:35.690718Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+triggerer  | 2026-12-05T19:58:35.695321Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+triggerer  | 2026-12-05T19:58:35.703521Z [info     ] Uvicorn running on http://:8794 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+scheduler  | 2026-12-05T19:58:35.714619Z [info     ] Worker starting up pid=14831   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.721537Z [info     ] Worker starting up pid=14830   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.790351Z [info     ] Worker starting up pid=14836   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.802383Z [info     ] Worker starting up pid=14837   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.816285Z [info     ] Adopting or resetting orphaned tasks for active dag runs [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3759
+scheduler  | 2026-12-05T19:58:35.883070Z [info     ] Worker starting up pid=14838   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T19:58:35.902179Z [info     ] Worker starting up pid=14839   [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T19:58:36.116809Z [info     ] Starting the triggerer         [airflow.jobs.triggerer_job_runner.TriggererJobRunner] loc=triggerer_job_runner.py:287
+api-server | ____________       _____________
+api-server | ____    |__( )_________  __/__  /________      __
+api-server | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+api-server | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+api-server | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+api-server | Running the API server with uvicorn:
+api-server | Apps: all
+api-server | Workers: 1
+api-server | Host: 0.0.0.0:8080
+api-server | Timeout: 120
+api-server | Logfiles: -
+api-server | =================================================================
+api-server | 2026-12-05T19:58:39.996091Z [warning  ] SimpleAuthManager is active but the deployment shape looks like production (non-sqlite backend, non-local API host, or a distributed executor). SimpleAuthManager stores passwords in plaintext at /home/hatch/workspace/lakehouse-repro/airflow/simple_auth_manager_passwords.json.generated and prints generated passwords to stdout/logs on first init. Use a real auth manager (e.g. FAB or Keycloak) for production deployments. [airflow.api_fastapi.auth.managers.simple.simple_auth_manager] loc=simple_auth_manager.py:179
+dag-processor | 2026-12-05T19:58:40.240522Z [warning  ] This process (pid=14753) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+dag-processor | 2026-12-05T19:58:40.403678Z [info     ] checking for stale bundle versions locally [airflow.dag_processing.bundles.base] loc=base.py:223
+dag-processor | 2026-12-05T19:58:40.404815Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+dag-processor | 2026-12-05T19:58:40.414571Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                  PID  Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------
+dag-processor | dags-folder  ingest_orders.py                                           0           0
+dag-processor | dags-folder  shared_assets.py                                           0           0
+dag-processor | dags-folder  scripts/append_batch.py  14854  0.11s                      0           0
+dag-processor | dags-folder  build_gold.py            14853  0.17s                      0           0
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T19:58:40.897994Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T19:58:41.111110Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T19:58:41.111533Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T19:58:41.729978Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T19:58:41.786698Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T19:58:41.787089Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+api-server | 2026-12-05T19:58:50.185996Z [info     ] Started server process [14757] [uvicorn.error] loc=server.py:103
+api-server | 2026-12-05T19:58:50.186429Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+api-server | 2026-12-05T19:58:50.190172Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+api-server | 2026-12-05T19:58:50.194208Z [info     ] Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+standalone | Airflow is ready
+standalone | Airflow Standalone is for development purposes only. Do not use this in production!
+api-server | 2026-12-05T19:58:55.072263Z [info     ] request finished               [http.access] client_addr=127.0.0.1:40912 duration_us=2706451 loc=http_access_log.py:130 method=GET path=/api/v2/version query= status_code=200
+dag-processor | 2026-12-05T19:59:06.286331Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T19:59:06.286719Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T19:59:06.419435Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+scheduler  | 2026-12-05T19:59:06.426993Z [info     ] 1 tasks up for execution:
+scheduler  | <TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T19:59:05.514597+00:00 [scheduled] ti_id=01a247c9-ed98-752b-956f-66e32530088a> [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:824
+scheduler  | 2026-12-05T19:59:06.427529Z [info     ] DAG ingest_orders has 0/16 running and queued tasks [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:927
+scheduler  | 2026-12-05T19:59:06.428124Z [info     ] Setting the following tasks to queued state (scheduler job_id=8):
+scheduler  | <TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T19:59:05.514597+00:00 [scheduled] ti_id=01a247c9-ed98-752b-956f-66e32530088a> (id=01a247c9-ed98-752b-956f-66e32530088a, try_number=1) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1158
+scheduler  | 2026-12-05T19:59:06.487739Z [info     ] Trying to enqueue tasks: [<TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T19:59:05.514597+00:00 [scheduled] ti_id=01a247c9-ed98-752b-956f-66e32530088a>] for executor: LocalExecutor(parallelism=32) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1346
+scheduler  | 2026-12-05T19:59:06.994421Z [info     ] Using public CAs from the system trust store [airflow.sdk.api.client] loc=client.py:1257
+scheduler  | 2026-12-05T19:59:07.026879Z [info     ] Secrets backends loaded for worker [supervisor] backend_classes=['EnvironmentVariablesBackend', 'MetastoreBackend'] count=2 loc=supervisor.py:3187
+scheduler  | 2026-12-05T19:59:07.516157Z [warning  ] This process (pid=14803) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+dag-processor | 2026-12-05T19:59:10.989150Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.88s            2026-12-05T19:58:41
+dag-processor | dags-folder  build_gold.py                                              1           0  0.64s            2026-12-05T19:58:40
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.39s            2026-12-05T19:58:40
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.23s            2026-12-05T19:58:41
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T19:59:11.386930Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T19:59:11.397051Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T19:59:11.397403Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+scheduler  | 2026-12-05T19:59:12.683196Z [warning  ] Starting call to 'airflow.sdk.api.client.Client._request_with_retry', this is the 1st time calling it. [airflow.sdk.api.client] loc=before.py:40
+dag-processor | 2026-12-05T19:59:13.010253Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T19:59:13.086615Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T19:59:13.092985Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+scheduler  | 2026-12-05T19:59:18.700367Z [warning  ] Starting call to 'airflow.sdk.api.client.Client._request_with_retry', this is the 2nd time calling it. [airflow.sdk.api.client] loc=before.py:40
+scheduler  | 2026-12-05T19:59:25.693248Z [warning  ] Starting call to 'airflow.sdk.api.client.Client._request_with_retry', this is the 3rd time calling it. [airflow.sdk.api.client] loc=before.py:40
+api-server | 2026-12-05T19:59:31.408610Z [info     ] request finished               [http.access] client_addr=127.0.0.1:45770 duration_us=23796361 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/run query= status_code=400
+api-server | 2026-12-05T19:59:31.409588Z [info     ] request finished               [http.access] client_addr=127.0.0.1:35388 duration_us=65239 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/run query= status_code=400
+api-server | 2026-12-05T19:59:31.409996Z [info     ] request finished               [http.access] client_addr=127.0.0.1:59354 duration_us=18861 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/run query= status_code=400
+api-server | 2026-12-05T19:59:31.496612Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-4a88-7c10-8948-cf0c9f706e51 hostname=htch-runtime loc=task_instances.py:270 previous_state=queued ti_id=01a247c9-ed98-752b-956f-66e32530088a
+api-server | 2026-12-05T19:59:31.507448Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-4a88-7c10-8948-cf0c9f706e51 loc=task_instances.py:307 rows_affected=1 ti_id=01a247c9-ed98-752b-956f-66e32530088a
+api-server | 2026-12-05T19:59:32.086740Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58894 duration_us=694283 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/run query= status_code=200
+scheduler  | 2026-12-05 19:59:07.689598+00:00 [info     ] ::group::Pre Execute           [task] loc=task_runner.py:2580
+api-server | 2026-12-05T19:59:32.285562Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58894 duration_us=190101 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/heartbeat query= status_code=204
+scheduler  | 2026-12-05 19:59:32.102694+00:00 [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] dag_id=ingest_orders loc=manager.py:344 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+scheduler  | 2026-12-05 19:59:32.109670+00:00 [info     ] Filling up the DagBag from /home/hatch/workspace/lakehouse-repro/airflow/dags-live/ingest_orders.py [airflow.dag_processing.dagbag.BundleDagBag] dag_id=ingest_orders loc=dagbag.py:583 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+scheduler  | 2026-12-05 19:59:32.390352+00:00 [info     ] Worker startup parse complete  [task] bundle_name=dags-folder bundle_prepare_ms=5 bundle_version=None dag_file=ingest_orders.py dag_file_parse_ms=281 dag_id=ingest_orders loc=task_runner.py:1206 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+api-server | 2026-12-05T19:59:32.488016Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-5650-7c78-8f3b-d952fb641445 field_count=3 loc=task_instances.py:1375 ti_id=01a247c9-ed98-752b-956f-66e32530088a
+api-server | 2026-12-05T19:59:32.541446Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58894 duration_us=106905 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/rtif query= status_code=201
+api-server | 2026-12-05T19:59:32.628111Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58894 duration_us=85608 loc=http_access_log.py:130 method=GET path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/validate-inlets-and-outlets query= status_code=200
+scheduler  | 2026-12-05 19:59:32.629600+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2400 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+scheduler  | 2026-12-05T19:59:32.637929Z [info     ] wrote batch file: /home/hatch/workspace/lakehouse-repro/airflow/data/landing/orders_batch_20261205T195932635185.csv [task.stdout]
+scheduler  | 2026-12-05T19:59:32.638541Z [info     ] rows in this batch: 3          [task.stdout]
+scheduler  | 2026-12-05T19:59:32.639062Z [info     ] total batch files in landing zone: 1 [task.stdout]
+scheduler  | 2026-12-05T19:59:32.639586Z [info     ] ingest_orders completed at 2026-12-05T19:59:32.637287+00:00 [task.stdout]
+scheduler  | 2026-12-05T19:59:32.640189Z [info     ] batch file: /home/hatch/workspace/lakehouse-repro/airflow/data/landing/orders_batch_20261205T195932635185.csv [task.stdout]
+scheduler  | 2026-12-05 19:59:32.637457+00:00 [info     ] Done. Returned value was: None [airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator] dag_id=ingest_orders loc=python.py:233 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+scheduler  | 2026-12-05 19:59:32.637859+00:00 [info     ] ::group::Post Execute          [task] dag_id=ingest_orders loc=task_runner.py:1674 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+api-server | 2026-12-05T19:59:32.890827Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-5723-70de-bf86-7cd2a7c9b565 loc=task_instances.py:722 new_state=success rows_affected=1 ti_id=01a247c9-ed98-752b-956f-66e32530088a
+api-server | 2026-12-05T19:59:32.927688Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58894 duration_us=283441 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247c9-ed98-752b-956f-66e32530088a/state query= status_code=204
+scheduler  | 2026-12-05 19:59:32.929675+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2547 map_index=-1 run_id=manual__2026-12-05T19:59:05.514597+00:00 task_id=ingest_batch ti_id=01a247c9-ed98-752b-956f-66e32530088a try_number=1
+scheduler  | 2026-12-05T19:59:32.982691Z [info     ] Workload finished              [supervisor] duration=25.931777915000566 exit_code=0 final_state=success loc=supervisor.py:3206 workload_id=01a247c9-ed98-752b-956f-66e32530088a workload_type=ExecuteTask
+scheduler  | 2026-12-05T19:59:33.485143Z [info     ] Asset-aware Dags with queued events: {'build_gold': 1} [airflow.models.dag] loc=dag.py:760
+scheduler  | 2026-12-05T19:59:33.616238Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=None partition_key=None run_after=DateTime(2026, 12, 5, 19, 59, 32, 805212, tzinfo=Timezone('UTC')) run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c
+scheduler  | 2026-12-05T19:59:33.789835Z [info     ] Created asset-triggered DagRun for 'build_gold': run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c, consumed 1 asset events [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3081
+scheduler  | 2026-12-05T19:59:33.803363Z [info     ] Deleted 1 ADRQ rows for 'build_gold' [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:2987
+scheduler  | 2026-12-05T19:59:34.011984Z [info     ] Marking run <DagRun ingest_orders @ None: manual__2026-12-05T19:59:05.514597+00:00, state:running, queued_at: 2026-12-05 19:59:05.589169+00:00. run_type: manual> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1381
+scheduler  | 2026-12-05T19:59:34.012672Z [info     ] DagRun Finished: dag_id=ingest_orders, logical_date=None, run_id=manual__2026-12-05T19:59:05.514597+00:00, run_start_date=2026-12-05 19:59:06.124273+00:00, run_end_date=2026-12-05 19:59:34.012421+00:00, run_duration=27.888148, state=success, run_type=manual, data_interval_start=None, data_interval_end=None, [airflow.models.dagrun.DagRun] loc=dagrun.py:1449
+scheduler  | 2026-12-05T19:59:34.992441Z [info     ] 1 tasks up for execution:
+scheduler  | <TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c [scheduled] ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74> [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:824
+scheduler  | 2026-12-05T19:59:34.992751Z [info     ] DAG build_gold has 0/16 running and queued tasks [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:927
+scheduler  | 2026-12-05T19:59:34.993128Z [info     ] Setting the following tasks to queued state (scheduler job_id=8):
+scheduler  | <TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c [scheduled] ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74> (id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74, try_number=1) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1158
+scheduler  | 2026-12-05T19:59:34.995756Z [info     ] Trying to enqueue tasks: [<TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c [scheduled] ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74>] for executor: LocalExecutor(parallelism=32) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1346
+scheduler  | 2026-12-05T19:59:35.019763Z [info     ] Received executor event with state success for task instance 01a247c9-ed98-752b-956f-66e32530088a (coordinates=TaskInstanceKey(dag_id='ingest_orders', task_id='ingest_batch', run_id='manual__2026-12-05T19:59:05.514597+00:00', try_number=1, map_index=-1)) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1521
+scheduler  | 2026-12-05T19:59:35.189983Z [info     ] TaskInstance Finished: dag_id=ingest_orders, task_id=ingest_batch, run_id=manual__2026-12-05T19:59:05.514597+00:00, map_index=-1, ti_id=01a247c9-ed98-752b-956f-66e32530088a, run_start_date=2026-12-05 19:59:07.528630+00:00, run_end_date=2026-12-05 19:59:32.638437+00:00, run_duration=25.109, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-12-05 19:59:06.483113+00:00, scheduled_dttm=2026-12-05 19:59:06.300507+00:00,queued_by_job_id=8, pid=14978 [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1636
+scheduler  | 2026-12-05T19:59:35.616489Z [info     ] Using public CAs from the system trust store [airflow.sdk.api.client] loc=client.py:1257
+scheduler  | 2026-12-05T19:59:35.693406Z [info     ] Secrets backends loaded for worker [supervisor] backend_classes=['EnvironmentVariablesBackend', 'MetastoreBackend'] count=2 loc=supervisor.py:3187
+scheduler  | 2026-12-05T19:59:36.514874Z [warning  ] This process (pid=14804) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+api-server | 2026-12-05T19:59:36.689983Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-6697-7d38-a732-d0e9758f72a8 hostname=htch-runtime loc=task_instances.py:270 previous_state=queued ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74
+api-server | 2026-12-05T19:59:36.696620Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-6697-7d38-a732-d0e9758f72a8 loc=task_instances.py:307 rows_affected=1 ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74
+api-server | 2026-12-05T19:59:36.815571Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58900 duration_us=206765 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247ca-5b99-77b7-9b3b-81da2e4bdc74/run query= status_code=200
+scheduler  | 2026-12-05 19:59:36.711334+00:00 [info     ] ::group::Pre Execute           [task] loc=task_runner.py:2580
+api-server | 2026-12-05T19:59:36.887424Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58900 duration_us=58634 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247ca-5b99-77b7-9b3b-81da2e4bdc74/heartbeat query= status_code=204
+scheduler  | 2026-12-05 19:59:36.834827+00:00 [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] dag_id=build_gold loc=manager.py:344 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+scheduler  | 2026-12-05 19:59:36.840517+00:00 [info     ] Filling up the DagBag from /home/hatch/workspace/lakehouse-repro/airflow/dags-live/build_gold.py [airflow.dag_processing.dagbag.BundleDagBag] dag_id=build_gold loc=dagbag.py:583 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+scheduler  | 2026-12-05 19:59:37.090943+00:00 [info     ] Worker startup parse complete  [task] bundle_name=dags-folder bundle_prepare_ms=5 bundle_version=None dag_file=build_gold.py dag_file_parse_ms=251 dag_id=build_gold loc=task_runner.py:1206 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+api-server | 2026-12-05T19:59:37.126560Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-689a-72aa-80ca-58e650845d0b field_count=3 loc=task_instances.py:1375 ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74
+triggerer  | 2026-12-05T19:59:37.198855Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T19:59:37.199542Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+api-server | 2026-12-05T19:59:37.212468Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58900 duration_us=96454 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247ca-5b99-77b7-9b3b-81da2e4bdc74/rtif query= status_code=201
+scheduler  | 2026-12-05 19:59:37.216662+00:00 [info     ] ::endgroup::                   [task] dag_id=build_gold loc=task_runner.py:2400 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+scheduler  | 2026-12-05T19:59:37.285003Z [info     ] build_gold consumed asset event; marker written: /home/hatch/workspace/lakehouse-repro/airflow/data/gold_triggered/gold_triggered_20261205T195937228192.txt [task.stdout]
+scheduler  | 2026-12-05 19:59:37.282825+00:00 [info     ] Done. Returned value was: None [airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator] dag_id=build_gold loc=python.py:233 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+scheduler  | 2026-12-05 19:59:37.283239+00:00 [info     ] ::group::Post Execute          [task] dag_id=build_gold loc=task_runner.py:1674 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+api-server | 2026-12-05T19:59:37.312012Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247ca-694a-75cb-9343-c708c1d2c8af loc=task_instances.py:722 new_state=success rows_affected=1 ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74
+api-server | 2026-12-05T19:59:37.386628Z [info     ] request finished               [http.access] client_addr=127.0.0.1:58900 duration_us=92383 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247ca-5b99-77b7-9b3b-81da2e4bdc74/state query= status_code=204
+scheduler  | 2026-12-05 19:59:37.388610+00:00 [info     ] ::endgroup::                   [task] dag_id=build_gold loc=task_runner.py:2547 map_index=-1 run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c task_id=record_gold_trigger ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 try_number=1
+dag-processor | 2026-12-05T19:59:37.425523Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T19:59:37.425840Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+scheduler  | 2026-12-05T19:59:37.487716Z [info     ] Marking run <DagRun build_gold @ None: asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c, state:running, queued_at: 2026-12-05 19:59:33.688232+00:00. run_type: asset_triggered> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1381
+scheduler  | 2026-12-05T19:59:37.490282Z [info     ] DagRun Finished: dag_id=build_gold, logical_date=None, run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c, run_start_date=2026-12-05 19:59:33.909080+00:00, run_end_date=2026-12-05 19:59:37.490068+00:00, run_duration=3.580988, state=success, run_type=asset_triggered, data_interval_start=None, data_interval_end=None, [airflow.models.dagrun.DagRun] loc=dagrun.py:1449
+dag-processor | 2026-12-05T19:59:37.493599Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T19:59:41.484565Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.51s            2026-12-05T19:59:12
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.40s            2026-12-05T19:59:12
+dag-processor | dags-folder  build_gold.py                                              1           0  0.36s            2026-12-05T19:59:11
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.29s            2026-12-05T19:59:11
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T19:59:42.013631Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T19:59:42.023807Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T19:59:42.024156Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+scheduler  | 2026-12-05T19:59:42.416459Z [info     ] Workload finished              [supervisor] duration=6.787775034000333 exit_code=0 final_state=success loc=supervisor.py:3206 workload_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74 workload_type=ExecuteTask
+scheduler  | 2026-12-05T19:59:42.603440Z [info     ] Received executor event with state success for task instance 01a247ca-5b99-77b7-9b3b-81da2e4bdc74 (coordinates=TaskInstanceKey(dag_id='build_gold', task_id='record_gold_trigger', run_id='asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c', try_number=1, map_index=-1)) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1521
+scheduler  | 2026-12-05T19:59:42.624871Z [info     ] TaskInstance Finished: dag_id=build_gold, task_id=record_gold_trigger, run_id=asset_triggered__2026-12-05T19:59:32.805212+00:00_ig87VF6c, map_index=-1, ti_id=01a247ca-5b99-77b7-9b3b-81da2e4bdc74, run_start_date=2026-12-05 19:59:36.585812+00:00, run_end_date=2026-12-05 19:59:37.283609+00:00, run_duration=0.698, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-12-05 19:59:34.993870+00:00, scheduled_dttm=2026-12-05 19:59:33.998213+00:00,queued_by_job_id=8, pid=15097 [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1636standalone | Starting Airflow Standalone
+standalone | Password for the admin user has been previously generated in /home/hatch/workspace/lakehouse-repro/airflow/simple_auth_manager_passwords.json.generated. Not echoing it here.
+standalone | Checking database is initialized
+2026-12-05T20:01:00.383153Z [info     ] Migrating the Airflow database [airflow.utils.db] loc=db.py:1237
+standalone | Database ready
+dag-processor | 2026-12-05T20:01:18.685413Z [info     ] Starting the Dag Processor Job [airflow.jobs.dag_processor_job_runner.DagProcessorJobRunner] loc=dag_processor_job_runner.py:59
+dag-processor | 2026-12-05T20:01:18.686103Z [info     ] Processing files using up to 2 processes at a time  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:364
+dag-processor | 2026-12-05T20:01:18.686332Z [info     ] Process each file at most once every 30 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:365
+dag-processor | 2026-12-05T20:01:18.686828Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+dag-processor | 2026-12-05T20:01:18.741747Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+dag-processor | 2026-12-05T20:01:18.742183Z [info     ] Checking for new files in bundle dags-folder every 30 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:425
+dag-processor | 2026-12-05T20:01:18.766021Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:01:18.766302Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+scheduler  | ____________       _____________
+scheduler  | ____    |__( )_________  __/__  /________      __
+scheduler  | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+scheduler  | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+scheduler  | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+scheduler  | 2026-12-05T20:01:18.847386Z [info     ] Loaded executor: :LocalExecutor: [airflow.executors.executor_loader] loc=executor_loader.py:412
+dag-processor | 2026-12-05T20:01:18.858290Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:01:18.976138Z [info     ] Adding 4 new files to the front of the queue [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1555
+scheduler  | 2026-12-05T20:01:20.180055Z [info     ] Starting log server on http://[::]:8793 [airflow.utils.serve_logs.core] loc=core.py:50
+triggerer  | ____________       _____________
+triggerer  | ____    |__( )_________  __/__  /________      __
+triggerer  | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+triggerer  | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+triggerer  | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+triggerer  | 2026-12-05T20:01:20.359268Z [info     ] Starting log server on http://[::]:8794 [airflow.utils.serve_logs.core] loc=core.py:50
+scheduler  | 2026-12-05T20:01:20.642974Z [info     ] Starting the scheduler         [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1845
+scheduler  | 2026-12-05T20:01:20.741428Z [info     ] Worker starting up pid=1898    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.775562Z [info     ] Worker starting up pid=1900    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.781341Z [info     ] Worker starting up pid=1899    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.862710Z [info     ] Worker starting up pid=1902    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.864764Z [info     ] Worker starting up pid=1901    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.877532Z [info     ] Worker starting up pid=1903    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.957326Z [info     ] Worker starting up pid=1907    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:20.975390Z [info     ] Worker starting up pid=1911    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.039959Z [info     ] Worker starting up pid=1912    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T20:01:21.051688Z [info     ] Starting the triggerer         [airflow.jobs.triggerer_job_runner.TriggererJobRunner] loc=triggerer_job_runner.py:287
+scheduler  | 2026-12-05T20:01:21.061767Z [info     ] Worker starting up pid=1914    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T20:01:21.069602Z [warning  ] ASGI app factory detected. Using it, but please consider setting the --factory flag explicitly. [uvicorn.error] loc=config.py:521
+scheduler  | 2026-12-05T20:01:21.069976Z [warning  ] ASGI app factory detected. Using it, but please consider setting the --factory flag explicitly. [uvicorn.error] loc=config.py:521
+scheduler  | 2026-12-05T20:01:21.068079Z [info     ] Worker starting up pid=1915    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.071889Z [info     ] Worker starting up pid=1913    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+triggerer  | 2026-12-05T20:01:21.078233Z [info     ] Started server process [1896]  [uvicorn.error] loc=server.py:103
+triggerer  | 2026-12-05T20:01:21.078726Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+triggerer  | 2026-12-05T20:01:21.085111Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+triggerer  | 2026-12-05T20:01:21.152584Z [info     ] Uvicorn running on http://:8794 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+scheduler  | 2026-12-05T20:01:21.153189Z [info     ] Started server process [1895]  [uvicorn.error] loc=server.py:103
+scheduler  | 2026-12-05T20:01:21.153493Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+scheduler  | 2026-12-05T20:01:21.156452Z [info     ] Worker starting up pid=1917    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.155599Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+scheduler  | 2026-12-05T20:01:21.167394Z [info     ] Uvicorn running on http://:8793 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+scheduler  | 2026-12-05T20:01:21.168132Z [info     ] Worker starting up pid=1918    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.182297Z [info     ] Worker starting up pid=1916    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.203330Z [info     ] Worker starting up pid=1924    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.255490Z [info     ] Worker starting up pid=1929    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.264964Z [info     ] Worker starting up pid=1930    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.347565Z [info     ] Worker starting up pid=1933    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.361402Z [info     ] Worker starting up pid=1931    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.365013Z [info     ] Worker starting up pid=1935    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.373362Z [info     ] Worker starting up pid=1934    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.442826Z [info     ] Worker starting up pid=1937    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.456834Z [info     ] Worker starting up pid=1936    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.472132Z [info     ] Worker starting up pid=1939    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.469590Z [info     ] Worker starting up pid=1938    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.540447Z [info     ] Worker starting up pid=1940    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.547276Z [info     ] Worker starting up pid=1941    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.558980Z [info     ] Worker starting up pid=1942    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.566517Z [info     ] Worker starting up pid=1943    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.585088Z [info     ] Adopting or resetting orphaned tasks for active dag runs [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3759
+scheduler  | 2026-12-05T20:01:21.643661Z [info     ] Worker starting up pid=1945    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.642274Z [info     ] Worker starting up pid=1944    [airflow.executors.local_executor.LocalExecutor] loc=local_executor.py:83
+scheduler  | 2026-12-05T20:01:21.788751Z [info     ] Marked 1 SchedulerJob instances as failed [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3783
+api-server | ____________       _____________
+api-server | ____    |__( )_________  __/__  /________      __
+api-server | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+api-server | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+api-server | _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+api-server | Running the API server with uvicorn:
+api-server | Apps: all
+api-server | Workers: 1
+api-server | Host: 0.0.0.0:8080
+api-server | Timeout: 120
+api-server | Logfiles: -
+api-server | =================================================================
+api-server | 2026-12-05T20:01:25.167844Z [warning  ] SimpleAuthManager is active but the deployment shape looks like production (non-sqlite backend, non-local API host, or a distributed executor). SimpleAuthManager stores passwords in plaintext at /home/hatch/workspace/lakehouse-repro/airflow/simple_auth_manager_passwords.json.generated and prints generated passwords to stdout/logs on first init. Use a real auth manager (e.g. FAB or Keycloak) for production deployments. [airflow.api_fastapi.auth.managers.simple.simple_auth_manager] loc=simple_auth_manager.py:179
+dag-processor | 2026-12-05T20:01:25.686441Z [warning  ] This process (pid=1841) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+dag-processor | 2026-12-05T20:01:26.078384Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                  PID  Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------
+dag-processor | dags-folder  shared_assets.py                                           0           0
+dag-processor | dags-folder  ingest_orders.py                                           0           0
+dag-processor | dags-folder  scripts/append_batch.py   1975  0.30s                      0           0
+dag-processor | dags-folder  build_gold.py             1974  0.38s                      0           0
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:01:26.348857Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:01:26.476365Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:01:26.477334Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:01:26.878374Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:01:26.888959Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:01:26.889353Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+api-server | 2026-12-05T20:01:32.873719Z [info     ] Started server process [1844]  [uvicorn.error] loc=server.py:103
+api-server | 2026-12-05T20:01:32.874066Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+api-server | 2026-12-05T20:01:32.876823Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+api-server | 2026-12-05T20:01:32.880367Z [info     ] Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:234
+standalone | Airflow is ready
+standalone | Airflow Standalone is for development purposes only. Do not use this in production!
+api-server | 2026-12-05T20:01:37.870421Z [info     ] request finished               [http.access] client_addr=127.0.0.1:49848 duration_us=2523382 loc=http_access_log.py:130 method=GET path=/api/v2/version query= status_code=200
+dag-processor | 2026-12-05T20:01:51.743910Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:01:51.744185Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:01:51.947459Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:01:56.485918Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.60s            2026-12-05T20:01:26
+dag-processor | dags-folder  build_gold.py                                              1           0  0.59s            2026-12-05T20:01:26
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.47s            2026-12-05T20:01:26
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.32s            2026-12-05T20:01:27
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:01:57.272345Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:01:57.357155Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:01:57.357740Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:01:57.843328Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:01:57.855985Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:01:57.856237Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+triggerer  | 2026-12-05T20:02:22.241124Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:02:22.241556Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:02:22.646253Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:02:22.649303Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:02:22.754179Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:02:26.684763Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  1.42s            2026-12-05T20:01:59
+dag-processor | dags-folder  build_gold.py                                              1           0  0.61s            2026-12-05T20:01:57
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.59s            2026-12-05T20:01:57
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.55s            2026-12-05T20:01:57
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:02:27.777678Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:02:27.863376Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:02:27.863688Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:02:28.343328Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:02:28.352727Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:02:28.353062Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:02:53.346060Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:02:53.346473Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:02:53.374764Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:02:56.950762Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  1.29s            2026-12-05T20:02:30
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.32s            2026-12-05T20:02:27
+dag-processor | dags-folder  build_gold.py                                              1           0  0.30s            2026-12-05T20:02:27
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.28s            2026-12-05T20:02:28
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:02:58.569828Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:02:58.746504Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:02:58.747047Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:03:00.143353Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:03:00.167862Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:03:00.168420Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+triggerer  | 2026-12-05T20:03:22.677543Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:03:22.677786Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:03:27.346980Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:03:27.347372Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:03:27.562777Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:03:28.057900Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  ingest_orders.py                                           1           0  1.67s            2026-12-05T20:03:00
+dag-processor | dags-folder  build_gold.py                                              1           0  0.46s            2026-12-05T20:02:58
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.26s            2026-12-05T20:02:58
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.21s            2026-12-05T20:03:01
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:03:30.269990Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:03:30.470163Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:03:30.470688Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:03:30.952051Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:03:30.960202Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:03:30.960459Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:03:59.378822Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  1.33s            2026-12-05T20:03:33
+dag-processor | dags-folder  build_gold.py                                              1           0  0.91s            2026-12-05T20:03:30
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.71s            2026-12-05T20:03:30
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.60s            2026-12-05T20:03:29
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:03:59.445115Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:03:59.446013Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:03:59.478926Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:04:01.152174Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:04:01.164771Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:04:01.165069Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:04:01.566805Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:04:01.589346Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:04:01.590902Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+triggerer  | 2026-12-05T20:04:23.657689Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:04:23.657872Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:04:29.567753Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.57s            2026-12-05T20:04:01
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.48s            2026-12-05T20:04:01
+dag-processor | dags-folder  build_gold.py                                              1           0  0.47s            2026-12-05T20:04:01
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.23s            2026-12-05T20:04:03
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:04:30.640400Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:04:30.640773Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:04:30.669342Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:04:31.659570Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:04:31.760173Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:04:31.766775Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:04:31.977937Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:04:32.040201Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:04:32.040558Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:05:00.192828Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.38s            2026-12-05T20:04:34
+dag-processor | dags-folder  build_gold.py                                              1           0  0.36s            2026-12-05T20:04:31
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.33s            2026-12-05T20:04:31
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.27s            2026-12-05T20:04:31
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:05:02.341723Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:05:02.475715Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:05:02.476018Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:05:02.746106Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:05:02.746809Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:05:02.764237Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:05:02.948218Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:05:02.954818Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:05:02.955303Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:05:12.778027Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:05:12.843136Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:05:12.843500Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+triggerer  | 2026-12-05T20:05:24.171670Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:05:24.171836Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:05:30.197829Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  build_gold.py                                              1           0  0.50s            2026-12-05T20:05:02
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.48s            2026-12-05T20:05:02
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.31s            2026-12-05T20:05:12
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.13s            2026-12-05T20:05:05
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:05:32.954280Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:05:33.049883Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:05:33.051067Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:05:34.286335Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:05:34.286712Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:05:34.355297Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:05:43.661439Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:05:43.721374Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:05:43.721720Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:06:00.360237Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  1.28s            2026-12-05T20:05:36
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.56s            2026-12-05T20:05:43
+dag-processor | dags-folder  build_gold.py                                              1           0  0.45s            2026-12-05T20:05:32
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.30s            2026-12-05T20:05:32
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:06:03.758667Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:06:03.782156Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:06:03.782447Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:06:05.763987Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:06:05.764220Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:06:05.800018Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:06:14.447141Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:06:14.457262Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:06:14.457842Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+scheduler  | 2026-12-05T20:06:21.978335Z [info     ] Adopting or resetting orphaned tasks for active dag runs [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3759
+triggerer  | 2026-12-05T20:06:24.585506Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:06:24.585780Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:06:30.879746Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  build_gold.py                                              1           0  0.40s            2026-12-05T20:06:03
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.22s            2026-12-05T20:06:03
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.21s            2026-12-05T20:06:14
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.20s            2026-12-05T20:06:06
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:06:34.567887Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:06:34.580170Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:06:34.580472Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:06:37.665679Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:06:37.665961Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:06:37.749088Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:06:45.057337Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:06:45.069863Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:06:45.070142Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:07:01.662280Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.48s            2026-12-05T20:06:34
+dag-processor | dags-folder  build_gold.py                                              1           0  0.41s            2026-12-05T20:06:34
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.40s            2026-12-05T20:06:45
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.30s            2026-12-05T20:06:38
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:07:05.083600Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:07:05.155132Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:07:05.155380Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:07:09.343426Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:07:09.343837Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:07:09.368139Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:07:15.846147Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:07:15.850642Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:07:15.850953Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+triggerer  | 2026-12-05T20:07:25.142778Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:07:25.143002Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:07:32.095212Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.31s            2026-12-05T20:07:05
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.29s            2026-12-05T20:07:15
+dag-processor | dags-folder  build_gold.py                                              1           0  0.23s            2026-12-05T20:07:05
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.14s            2026-12-05T20:07:08
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:07:35.551268Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:07:35.565290Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:07:35.565698Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:07:40.917635Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:07:40.918020Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:07:40.949635Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:07:46.121091Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:07:46.128236Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:07:46.128587Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:08:02.215882Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  shared_assets.py                                           0           0  1.21s            2026-12-05T20:07:39
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.31s            2026-12-05T20:07:35
+dag-processor | dags-folder  build_gold.py                                              1           0  0.29s            2026-12-05T20:07:35
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.13s            2026-12-05T20:07:46
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:08:05.945607Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:08:05.968997Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:08:05.969394Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+scheduler  | 2026-12-05T20:08:10.124567Z [info     ] 1 tasks up for execution:
+scheduler  | <TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a> [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:824
+scheduler  | 2026-12-05T20:08:10.124853Z [info     ] DAG ingest_orders has 0/16 running and queued tasks [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:927
+scheduler  | 2026-12-05T20:08:10.125063Z [info     ] Setting the following tasks to queued state (scheduler job_id=11):
+scheduler  | <TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a> (id=01a247d2-347b-78bc-ae06-6bc9bcfc108a, try_number=1) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1158
+scheduler  | 2026-12-05T20:08:10.128206Z [info     ] Trying to enqueue tasks: [<TaskInstance: ingest_orders.ingest_batch manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a>] for executor: LocalExecutor(parallelism=32) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1346
+scheduler  | 2026-12-05T20:08:10.356795Z [info     ] Using public CAs from the system trust store [airflow.sdk.api.client] loc=client.py:1257
+scheduler  | 2026-12-05T20:08:10.380183Z [info     ] Secrets backends loaded for worker [supervisor] backend_classes=['EnvironmentVariablesBackend', 'MetastoreBackend'] count=2 loc=supervisor.py:3187
+scheduler  | 2026-12-05T20:08:10.576380Z [warning  ] This process (pid=1898) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+dag-processor | 2026-12-05T20:08:12.069357Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:08:12.069888Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:08:12.101258Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+scheduler  | 2026-12-05T20:08:15.597473Z [warning  ] Starting call to 'airflow.sdk.api.client.Client._request_with_retry', this is the 1st time calling it. [airflow.sdk.api.client] loc=before.py:40
+dag-processor | 2026-12-05T20:08:16.560332Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:08:16.570889Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:08:16.571330Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+api-server | 2026-12-05T20:08:17.326219Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46016 duration_us=6686134 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/run query= status_code=400
+api-server | 2026-12-05T20:08:17.347902Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-55d6-7718-a3ea-aa1201de6df1 hostname=htch-runtime loc=task_instances.py:270 previous_state=queued ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a
+api-server | 2026-12-05T20:08:17.353606Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-55d6-7718-a3ea-aa1201de6df1 loc=task_instances.py:307 rows_affected=1 ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a
+api-server | 2026-12-05T20:08:17.529103Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46028 duration_us=233447 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/run query= status_code=200
+scheduler  | 2026-12-05 20:08:10.600718+00:00 [info     ] ::group::Pre Execute           [task] loc=task_runner.py:2580
+api-server | 2026-12-05T20:08:17.590212Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46028 duration_us=53812 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/heartbeat query= status_code=204
+scheduler  | 2026-12-05 20:08:17.537686+00:00 [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] dag_id=ingest_orders loc=manager.py:344 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+scheduler  | 2026-12-05 20:08:17.539572+00:00 [info     ] Filling up the DagBag from /home/hatch/workspace/lakehouse-repro/airflow/dags-live/ingest_orders.py [airflow.dag_processing.dagbag.BundleDagBag] dag_id=ingest_orders loc=dagbag.py:583 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+scheduler  | 2026-12-05 20:08:17.733772+00:00 [info     ] Worker startup parse complete  [task] bundle_name=dags-folder bundle_prepare_ms=1 bundle_version=None dag_file=ingest_orders.py dag_file_parse_ms=194 dag_id=ingest_orders loc=task_runner.py:1206 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+api-server | 2026-12-05T20:08:17.761871Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5a58-7193-ba0f-926cc54d9fd9 field_count=3 loc=task_instances.py:1375 ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a
+api-server | 2026-12-05T20:08:17.801661Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46028 duration_us=48382 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/rtif query= status_code=201
+api-server | 2026-12-05T20:08:17.841767Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46028 duration_us=37860 loc=http_access_log.py:130 method=GET path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/validate-inlets-and-outlets query= status_code=200
+scheduler  | 2026-12-05 20:08:17.843279+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2400 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+scheduler  | 2026-12-05T20:08:17.847993Z [info     ] wrote batch file: /home/hatch/workspace/lakehouse-repro/airflow/data/landing/orders_batch_20261205T200817846283.csv [task.stdout]
+scheduler  | 2026-12-05T20:08:17.848216Z [info     ] rows in this batch: 3          [task.stdout]
+scheduler  | 2026-12-05T20:08:17.848351Z [info     ] total batch files in landing zone: 2 [task.stdout]
+scheduler  | 2026-12-05T20:08:17.848472Z [info     ] ingest_orders completed at 2026-12-05T20:08:17.847570+00:00 [task.stdout]
+scheduler  | 2026-12-05T20:08:17.848587Z [info     ] batch file: /home/hatch/workspace/lakehouse-repro/airflow/data/landing/orders_batch_20261205T200817846283.csv [task.stdout]
+scheduler  | 2026-12-05 20:08:17.847707+00:00 [info     ] Done. Returned value was: None [airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator] dag_id=ingest_orders loc=python.py:233 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+scheduler  | 2026-12-05 20:08:17.847878+00:00 [info     ] ::group::Post Execute          [task] dag_id=ingest_orders loc=task_runner.py:1674 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+api-server | 2026-12-05T20:08:17.918738Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5aba-7aeb-9358-42e2976c234a loc=task_instances.py:722 new_state=success rows_affected=1 ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a
+api-server | 2026-12-05T20:08:17.941391Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46028 duration_us=90372 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-347b-78bc-ae06-6bc9bcfc108a/state query= status_code=204
+scheduler  | 2026-12-05 20:08:17.942211+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2547 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=ingest_batch ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a try_number=1
+scheduler  | 2026-12-05T20:08:17.953472Z [info     ] Workload finished              [supervisor] duration=7.591109450999966 exit_code=0 final_state=success loc=supervisor.py:3206 workload_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a workload_type=ExecuteTask
+scheduler  | 2026-12-05T20:08:18.063388Z [info     ] Asset-aware Dags with queued events: {'build_gold': 1} [airflow.models.dag] loc=dag.py:760
+scheduler  | 2026-12-05T20:08:18.091715Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=None partition_key=None run_after=DateTime(2026, 12, 5, 20, 8, 17, 903966, tzinfo=Timezone('UTC')) run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9
+scheduler  | 2026-12-05T20:08:18.109604Z [info     ] Created asset-triggered DagRun for 'build_gold': run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9, consumed 1 asset events [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:3081
+scheduler  | 2026-12-05T20:08:18.113800Z [info     ] Deleted 1 ADRQ rows for 'build_gold' [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:2987
+scheduler  | 2026-12-05T20:08:18.204181Z [info     ] 2 tasks up for execution:
+scheduler  | <TaskInstance: ingest_orders.hot_reload_marker manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347c-7a0f-9e05-06ed43418463>
+scheduler  | <TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 [scheduled] ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b> [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:824
+scheduler  | 2026-12-05T20:08:18.204431Z [info     ] DAG ingest_orders has 0/16 running and queued tasks [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:927
+scheduler  | 2026-12-05T20:08:18.204545Z [info     ] DAG build_gold has 0/16 running and queued tasks [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:927
+scheduler  | 2026-12-05T20:08:18.204729Z [info     ] Setting the following tasks to queued state (scheduler job_id=11):
+scheduler  | <TaskInstance: ingest_orders.hot_reload_marker manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347c-7a0f-9e05-06ed43418463> (id=01a247d2-347c-7a0f-9e05-06ed43418463, try_number=1)
+scheduler  | <TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 [scheduled] ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b> (id=01a247d2-5bbc-76b7-9523-4af7632b7b4b, try_number=1) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1158
+scheduler  | 2026-12-05T20:08:18.208251Z [info     ] Trying to enqueue tasks: [<TaskInstance: ingest_orders.hot_reload_marker manual__2026-12-05T20:08:08.015308+00:00 [scheduled] ti_id=01a247d2-347c-7a0f-9e05-06ed43418463>, <TaskInstance: build_gold.record_gold_trigger asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 [scheduled] ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b>] for executor: LocalExecutor(parallelism=32) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1346
+scheduler  | 2026-12-05T20:08:18.228310Z [info     ] Received executor event with state success for task instance 01a247d2-347b-78bc-ae06-6bc9bcfc108a (coordinates=TaskInstanceKey(dag_id='ingest_orders', task_id='ingest_batch', run_id='manual__2026-12-05T20:08:08.015308+00:00', try_number=1, map_index=-1)) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1521
+scheduler  | 2026-12-05T20:08:18.259035Z [info     ] TaskInstance Finished: dag_id=ingest_orders, task_id=ingest_batch, run_id=manual__2026-12-05T20:08:08.015308+00:00, map_index=-1, ti_id=01a247d2-347b-78bc-ae06-6bc9bcfc108a, run_start_date=2026-12-05 20:08:10.581831+00:00, run_end_date=2026-12-05 20:08:17.848442+00:00, run_duration=7.266, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, pool=default_pool, queue=default, priority_weight=2, operator=PythonOperator, queued_dttm=2026-12-05 20:08:10.125560+00:00, scheduled_dttm=2026-12-05 20:08:10.090853+00:00,queued_by_job_id=11, pid=4810 [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1636
+scheduler  | 2026-12-05T20:08:18.344709Z [info     ] Using public CAs from the system trust store [airflow.sdk.api.client] loc=client.py:1257
+scheduler  | 2026-12-05T20:08:18.357955Z [info     ] Secrets backends loaded for worker [supervisor] backend_classes=['EnvironmentVariablesBackend', 'MetastoreBackend'] count=2 loc=supervisor.py:3187
+scheduler  | 2026-12-05T20:08:18.359929Z [info     ] Using public CAs from the system trust store [airflow.sdk.api.client] loc=client.py:1257
+scheduler  | 2026-12-05T20:08:18.379221Z [info     ] Secrets backends loaded for worker [supervisor] backend_classes=['EnvironmentVariablesBackend', 'MetastoreBackend'] count=2 loc=supervisor.py:3187
+scheduler  | 2026-12-05T20:08:18.641844Z [warning  ] This process (pid=1900) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+api-server | 2026-12-05T20:08:18.664978Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5dda-714f-b0e4-976d87c616db hostname=htch-runtime loc=task_instances.py:270 previous_state=queued ti_id=01a247d2-347c-7a0f-9e05-06ed43418463
+api-server | 2026-12-05T20:08:18.668419Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5dda-714f-b0e4-976d87c616db loc=task_instances.py:307 rows_affected=1 ti_id=01a247d2-347c-7a0f-9e05-06ed43418463
+scheduler  | 2026-12-05T20:08:18.677400Z [warning  ] This process (pid=1899) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/home/hatch/workspace/lakehouse-repro/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=966
+api-server | 2026-12-05T20:08:18.750595Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46038 duration_us=96298 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-347c-7a0f-9e05-06ed43418463/run query= status_code=200
+scheduler  | 2026-12-05 20:08:18.672426+00:00 [info     ] ::group::Pre Execute           [task] loc=task_runner.py:2580
+api-server | 2026-12-05T20:08:18.758497Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5e00-7716-a72b-85d4cf03eca3 hostname=htch-runtime loc=task_instances.py:270 previous_state=queued ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b
+api-server | 2026-12-05T20:08:18.764375Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5e00-7716-a72b-85d4cf03eca3 loc=task_instances.py:307 rows_affected=1 ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b
+api-server | 2026-12-05T20:08:18.842211Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46038 duration_us=81232 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-347c-7a0f-9e05-06ed43418463/heartbeat query= status_code=204
+scheduler  | 2026-12-05 20:08:18.763490+00:00 [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] dag_id=ingest_orders loc=manager.py:344 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+scheduler  | 2026-12-05 20:08:18.766307+00:00 [info     ] Filling up the DagBag from /home/hatch/workspace/lakehouse-repro/airflow/dags-live/ingest_orders.py [airflow.dag_processing.dagbag.BundleDagBag] dag_id=ingest_orders loc=dagbag.py:583 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+api-server | 2026-12-05T20:08:18.843591Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46042 duration_us=100403 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-5bbc-76b7-9523-4af7632b7b4b/run query= status_code=200
+scheduler  | 2026-12-05 20:08:18.766940+00:00 [info     ] ::group::Pre Execute           [task] loc=task_runner.py:2580
+scheduler  | 2026-12-05 20:08:18.887234+00:00 [info     ] Worker startup parse complete  [task] bundle_name=dags-folder bundle_prepare_ms=3 bundle_version=None dag_file=ingest_orders.py dag_file_parse_ms=120 dag_id=ingest_orders loc=task_runner.py:1206 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+api-server | 2026-12-05T20:08:18.890026Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46042 duration_us=38755 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-5bbc-76b7-9523-4af7632b7b4b/heartbeat query= status_code=204
+scheduler  | 2026-12-05 20:08:18.855743+00:00 [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] dag_id=build_gold loc=manager.py:344 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+scheduler  | 2026-12-05 20:08:18.858426+00:00 [info     ] Filling up the DagBag from /home/hatch/workspace/lakehouse-repro/airflow/dags-live/build_gold.py [airflow.dag_processing.dagbag.BundleDagBag] dag_id=build_gold loc=dagbag.py:583 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+api-server | 2026-12-05T20:08:18.952662Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5f00-713f-a481-df92a651f15e field_count=3 loc=task_instances.py:1375 ti_id=01a247d2-347c-7a0f-9e05-06ed43418463
+scheduler  | 2026-12-05 20:08:18.974398+00:00 [info     ] Worker startup parse complete  [task] bundle_name=dags-folder bundle_prepare_ms=3 bundle_version=None dag_file=build_gold.py dag_file_parse_ms=116 dag_id=build_gold loc=task_runner.py:1206 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+api-server | 2026-12-05T20:08:18.998666Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5f2e-7a12-8a9f-558e56e6089e field_count=3 loc=task_instances.py:1375 ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b
+api-server | 2026-12-05T20:08:19.006351Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46038 duration_us=61393 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-347c-7a0f-9e05-06ed43418463/rtif query= status_code=201
+scheduler  | 2026-12-05 20:08:19.007503+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2400 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+scheduler  | 2026-12-05T20:08:19.011853Z [info     ] hot_reload_marker: DAG hot-reload picked up this new task [task.stdout]
+scheduler  | 2026-12-05 20:08:19.011427+00:00 [info     ] Done. Returned value was: None [airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator] dag_id=ingest_orders loc=python.py:233 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+scheduler  | 2026-12-05 20:08:19.011607+00:00 [info     ] ::group::Post Execute          [task] dag_id=ingest_orders loc=task_runner.py:1674 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+api-server | 2026-12-05T20:08:19.030840Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5f45-78e0-bcfe-d53dcc4aa684 loc=task_instances.py:722 new_state=success rows_affected=1 ti_id=01a247d2-347c-7a0f-9e05-06ed43418463
+api-server | 2026-12-05T20:08:19.035463Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46042 duration_us=44472 loc=http_access_log.py:130 method=PUT path=/execution/task-instances/01a247d2-5bbc-76b7-9523-4af7632b7b4b/rtif query= status_code=201
+scheduler  | 2026-12-05 20:08:19.036532+00:00 [info     ] ::endgroup::                   [task] dag_id=build_gold loc=task_runner.py:2400 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+scheduler  | 2026-12-05T20:08:19.041927Z [info     ] build_gold consumed asset event; marker written: /home/hatch/workspace/lakehouse-repro/airflow/data/gold_triggered/gold_triggered_20261205T200819040943.txt [task.stdout]
+scheduler  | 2026-12-05 20:08:19.041451+00:00 [info     ] Done. Returned value was: None [airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator] dag_id=build_gold loc=python.py:233 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+scheduler  | 2026-12-05 20:08:19.041711+00:00 [info     ] ::group::Post Execute          [task] dag_id=build_gold loc=task_runner.py:1674 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+api-server | 2026-12-05T20:08:19.068645Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46038 duration_us=54202 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-347c-7a0f-9e05-06ed43418463/state query= status_code=204
+api-server | 2026-12-05T20:08:19.069378Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a247d2-5f64-7b7b-be9f-1f842687bce6 loc=task_instances.py:722 new_state=success rows_affected=1 ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b
+scheduler  | 2026-12-05 20:08:19.069376+00:00 [info     ] ::endgroup::                   [task] dag_id=ingest_orders loc=task_runner.py:2547 map_index=-1 run_id=manual__2026-12-05T20:08:08.015308+00:00 task_id=hot_reload_marker ti_id=01a247d2-347c-7a0f-9e05-06ed43418463 try_number=1
+scheduler  | 2026-12-05T20:08:19.080459Z [info     ] Workload finished              [supervisor] duration=0.7284433759999729 exit_code=0 final_state=success loc=supervisor.py:3206 workload_id=01a247d2-347c-7a0f-9e05-06ed43418463 workload_type=ExecuteTask
+api-server | 2026-12-05T20:08:19.108535Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46042 duration_us=63360 loc=http_access_log.py:130 method=PATCH path=/execution/task-instances/01a247d2-5bbc-76b7-9523-4af7632b7b4b/state query= status_code=204
+scheduler  | 2026-12-05 20:08:19.109692+00:00 [info     ] ::endgroup::                   [task] dag_id=build_gold loc=task_runner.py:2547 map_index=-1 run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9 task_id=record_gold_trigger ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b try_number=1
+scheduler  | 2026-12-05T20:08:19.120177Z [info     ] Workload finished              [supervisor] duration=0.7484910279999895 exit_code=0 final_state=success loc=supervisor.py:3206 workload_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b workload_type=ExecuteTask
+scheduler  | 2026-12-05T20:08:19.377127Z [info     ] Marking run <DagRun build_gold @ None: asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9, state:running, queued_at: 2026-12-05 20:08:18.094900+00:00. run_type: asset_triggered> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1381
+scheduler  | 2026-12-05T20:08:19.377385Z [info     ] DagRun Finished: dag_id=build_gold, logical_date=None, run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9, run_start_date=2026-12-05 20:08:18.138885+00:00, run_end_date=2026-12-05 20:08:19.377298+00:00, run_duration=1.238413, state=success, run_type=asset_triggered, data_interval_start=None, data_interval_end=None, [airflow.models.dagrun.DagRun] loc=dagrun.py:1449
+scheduler  | 2026-12-05T20:08:19.384736Z [info     ] Marking run <DagRun ingest_orders @ None: manual__2026-12-05T20:08:08.015308+00:00, state:running, queued_at: 2026-12-05 20:08:08.029823+00:00. run_type: manual> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1381
+scheduler  | 2026-12-05T20:08:19.385078Z [info     ] DagRun Finished: dag_id=ingest_orders, logical_date=None, run_id=manual__2026-12-05T20:08:08.015308+00:00, run_start_date=2026-12-05 20:08:10.047666+00:00, run_end_date=2026-12-05 20:08:19.384974+00:00, run_duration=9.337308, state=success, run_type=manual, data_interval_start=None, data_interval_end=None, [airflow.models.dagrun.DagRun] loc=dagrun.py:1449
+scheduler  | 2026-12-05T20:08:19.415547Z [info     ] Received executor event with state success for task instance 01a247d2-347c-7a0f-9e05-06ed43418463 (coordinates=TaskInstanceKey(dag_id='ingest_orders', task_id='hot_reload_marker', run_id='manual__2026-12-05T20:08:08.015308+00:00', try_number=1, map_index=-1)) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1521
+scheduler  | 2026-12-05T20:08:19.415762Z [info     ] Received executor event with state success for task instance 01a247d2-5bbc-76b7-9523-4af7632b7b4b (coordinates=TaskInstanceKey(dag_id='build_gold', task_id='record_gold_trigger', run_id='asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9', try_number=1, map_index=-1)) [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1521
+scheduler  | 2026-12-05T20:08:19.431097Z [info     ] TaskInstance Finished: dag_id=ingest_orders, task_id=hot_reload_marker, run_id=manual__2026-12-05T20:08:08.015308+00:00, map_index=-1, ti_id=01a247d2-347c-7a0f-9e05-06ed43418463, run_start_date=2026-12-05 20:08:18.646603+00:00, run_end_date=2026-12-05 20:08:19.011925+00:00, run_duration=0.365, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-12-05 20:08:18.205462+00:00, scheduled_dttm=2026-12-05 20:08:18.172757+00:00,queued_by_job_id=11, pid=4825 [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1636
+scheduler  | 2026-12-05T20:08:19.431344Z [info     ] TaskInstance Finished: dag_id=build_gold, task_id=record_gold_trigger, run_id=asset_triggered__2026-12-05T20:08:17.903966+00:00_RSjPLxR9, map_index=-1, ti_id=01a247d2-5bbc-76b7-9523-4af7632b7b4b, run_start_date=2026-12-05 20:08:18.683223+00:00, run_end_date=2026-12-05 20:08:19.042022+00:00, run_duration=0.359, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-12-05 20:08:18.205462+00:00, scheduled_dttm=2026-12-05 20:08:18.166212+00:00,queued_by_job_id=11, pid=4826 [airflow.jobs.scheduler_job_runner.SchedulerJobRunner] loc=scheduler_job_runner.py:1636
+triggerer  | 2026-12-05T20:08:25.263888Z [info     ] 0 triggers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+triggerer  | 2026-12-05T20:08:25.264143Z [info     ] 0 watchers currently running   [airflow.jobs.triggerer_job_runner] loc=triggerer_job_runner.py:1179
+dag-processor | 2026-12-05T20:08:32.776004Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.36s            2026-12-05T20:08:16
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.25s            2026-12-05T20:08:05
+dag-processor | dags-folder  build_gold.py                                              1           0  0.20s            2026-12-05T20:08:05
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.07s            2026-12-05T20:08:10
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:08:36.996913Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:08:37.004458Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:08:37.004702Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:08:43.162325Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:08:43.162928Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
+dag-processor | 2026-12-05T20:08:43.182647Z [info     ] Found 4 files for bundle dags-folder (dag_discovery_safe_mode=True) [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1033
+dag-processor | 2026-12-05T20:08:47.344378Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:08:47.349246Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:08:47.349459Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:09:03.554959Z [info     ]
+dag-processor | ================================================================================
+dag-processor | DAG File Processing Stats
+dag-processor | Bundle       File Path                PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+dag-processor | -----------  -----------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dag-processor | dags-folder  ingest_orders.py                                           1           0  0.14s            2026-12-05T20:08:47
+dag-processor | dags-folder  build_gold.py                                              1           0  0.09s            2026-12-05T20:08:36
+dag-processor | dags-folder  scripts/append_batch.py                                    0           0  0.08s            2026-12-05T20:08:35
+dag-processor | dags-folder  shared_assets.py                                           0           0  0.05s            2026-12-05T20:08:40
+dag-processor | ================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1224
+dag-processor | 2026-12-05T20:09:08.344435Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+dag-processor | 2026-12-05T20:09:08.354681Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+dag-processor | 2026-12-05T20:09:08.354963Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+dag-processor | 2026-12-05T20:09:14.868131Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:938
+dag-processor | 2026-12-05T20:09:14.871691Z [info     ] Searching for Dag definitions in dags-folder at /home/hatch/workspace/lakehouse-repro/airflow/dags-live [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1012
