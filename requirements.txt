@@ -2,5 +2,6 @@ pyspark==3.5.3
 delta-spark==3.2.0
 databricks-labs-dqx==0.17.2
 pandas==3.1.2
+openpyxl==3.1.5  # Phase 4: reading the UCI Online Retail xlsx in ingest_real_retail
 pytest==9.2.0
 boto3==1.44.19  # Phase 2: local MinIO bucket management for the S3A smoke test

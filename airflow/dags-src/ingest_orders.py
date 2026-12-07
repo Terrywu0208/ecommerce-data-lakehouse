@@ -9,7 +9,7 @@ ingests the batch into Silver and rebuilds Gold.
 """
 
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from airflow.providers.standard.operators.python import PythonOperator
@@ -34,11 +34,13 @@ with DAG(
     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
     catchup=False,
     tags=["lakehouse", "phase2"],
+    default_args={"retries": 2, "retry_delay": timedelta(minutes=1)},
 ) as dag:
     ingest = PythonOperator(
         task_id="ingest_batch",
         python_callable=_ingest,
         outlets=[SILVER_ORDERS_ASSET],
+        execution_timeout=timedelta(minutes=10),
     )
 
     def _hot_reload_marker() -> None:

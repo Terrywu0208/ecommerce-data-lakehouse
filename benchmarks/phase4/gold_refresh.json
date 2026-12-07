@@ -1,0 +1,33 @@
+{
+  "dataset": {
+    "silver_orders": 197000,
+    "gold_rows": 393448,
+    "refresh_orders_one_day": 39400
+  },
+  "full_rebuild": {
+    "runs_s": [
+      19.07,
+      19.83,
+      19.05
+    ],
+    "median_s": 19.07
+  },
+  "incremental_refresh_per_order": {
+    "runs_s": [
+      85.72,
+      83.6,
+      83.91
+    ],
+    "median_s": 83.91
+  },
+  "partition_refresh_replaceWhere": {
+    "runs_s": [
+      32.85,
+      34.65,
+      34.38
+    ],
+    "median_s": 34.38
+  },
+  "checksum_gate": "identical after warmup, full, per-order incremental and partition-refresh runs",
+  "note": "Wall time is the 2-core sandbox measurement as-is. The per-order delete+append path is SLOWER than the full rebuild at day grain (Delta deletes rewrite every file they touch); the partition refresh (replaceWhere on order_date) is the production-shaped path and the one the Airflow job ships."
+}

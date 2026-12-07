@@ -229,6 +229,21 @@ byte counts are that run's real data, but the file itself does not
 contain the Q2 result values, so the Q2 equality gate cannot be
 re-verified from the artifact alone.
 
+**Round-4 caveat (2026-12-07, reviewer finding, not yet re-run):**
+the 10× table is a self-union with shifted keys, and the shifts are
+not fully consistent — `order_date` and `customer_id` are shifted per
+copy but `order_ts` and `item_id` are not, so for copies 1–9 the
+table violates Gold's own invariant `order_date = to_date(order_ts)`,
+Q1 predicates on `order_ts` (so its skipping is file-statistics
+based, not partition pruning), and the 20 sampled Q2 customers all
+sit in copy 0's ID range. The timings/bytes above are that run's real
+measurements, but they are directional evidence on a synthetic
+self-union — not a measurement on a genuinely generated 200-day
+dataset. The proper fix (regenerate 10× from the generator with
+consistent timestamps and unique item IDs, then re-run) is an open
+follow-up; until then the 1.5×/1.3× wall-time figures should be read
+with this caveat attached.
+
 | query | layout | bytes scanned (deterministic) | wall median (range), s |
 |---|---|---|---|
 | Q1 date-range | unpartitioned | 387.3 MB | 4.11 (3.80–4.68) |

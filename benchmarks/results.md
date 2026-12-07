@@ -15,7 +15,7 @@ All numbers below come from an actual run of
 | Java | Temurin 17 (reused from llmops-repro infra) |
 | Hardware | Sandbox VM, 4 vCPU shared (1.5 CPU effective quota), ~6.4 GB RAM cgroup limit |
 | OS / Python | Linux-7.0.0-44-generic-x86_64-with-glibc2.39 / Python 3.12.3 |
-| Repetitions | 2 runs per strategy, median reported |
+| Repetitions | 2 runs per strategy, median reported — **superseded methodology (round-4 note): n=2 with first-run warm-up contamination in both arms; the Phase-3 MERGE A/B (warm session, 5 interleaved rounds, checksum gates) is the authoritative protocol. The direction of this result (unpartitioned MERGE loses to overwrite at this scale) is corroborated by the Phase-4 Gold refresh bench, but the exact 12.69/8.47 s figures should be read as early, low-n measurements.** |
 
 ## Results
 

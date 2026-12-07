@@ -22,9 +22,17 @@ from databricks.labs.dqx import check_funcs as cf
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
-# Valid order timestamp window for this dataset.
-TS_MIN = "2023-01-01 00:00:00"
-TS_MAX = "2026-01-01 00:00:00"
+# Sanity window for order timestamps — a data-contract parameter, not
+# a property of any one feed. Phase-4 lesson, learned the hard way:
+# this was "2023-01-01 .. 2026-01-01", fitted to the synthetic
+# generator's era, and it quarantined 100% of the real UCI Online
+# Retail feed (Dec 2010 – Dec 2011) on first contact. The bounds are
+# now era-agnostic sanity limits (no e-commerce orders before 2000,
+# none accepted from 2030 on); a production contract would pin the
+# window per source system. The generator's injected bad timestamps
+# (1998 / 2031) still fall outside, so ground-truth tests are unchanged.
+TS_MIN = "2000-01-01 00:00:00"
+TS_MAX = "2030-01-01 00:00:00"
 
 UNIQUE_RULE = "order_id_not_unique"
 

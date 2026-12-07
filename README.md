@@ -30,6 +30,18 @@ and linked to its evidence.
   8.47 s) — that negative result is what motivated the partitioning
   work. No end-to-end wall-clock win is claimed on this 2-core
   sandbox.
+- **Phase 4 — hardened against production-shaped criticism**
+  ([results](benchmarks/results-phase4.md)): the same unchanged
+  pipeline now also runs a **real dataset** (UCI Online Retail,
+  541,909 lines — the DQ rules quarantine 28.4% of its invoices, for
+  reasons that are themselves the finding); Gold gained a measured
+  three-way refresh-strategy comparison (partition `replaceWhere`
+  ships; per-order incremental measured 4.4× slower than rebuilding
+  and was rejected as the default), keeps late-arriving-dimension
+  orders in an **orphans** table instead of silently dropping them,
+  carries **no direct identifiers** (pseudonymous `customer_key`), and
+  a bad batch can be **rolled back** with Delta time travel
+  (`lakehouse.rollback`, regression-tested).
 
 Skills actually demonstrated: Spark performance profiling (event log,
 shuffle/spill/task distribution), Delta Lake MERGE and file-rewrite
@@ -48,7 +60,8 @@ flowchart LR
     CSV -->|ingest as-is| BRONZE["BRONZE (Delta)<br/>raw rows + ingest metadata"]
     BRONZE -->|DQX check functions, 7 rules| SILVER["SILVER (Delta)<br/>clean, typed, deduplicated<br/>partitioned by order_date"]
     BRONZE -.->|rule failures| QUAR["QUARANTINE (Delta)<br/>rows tagged with failed rule names"]
-    SILVER -->|joins + denormalization| GOLD["GOLD (Delta)<br/>One Big Table for BI<br/>partitioned by order_date"]
+    SILVER -->|left joins + denormalization| GOLD["GOLD (Delta)<br/>One Big Table for BI (customer_key, no PII)<br/>partitioned by order_date"]
+    SILVER -.->|dimension not landed yet| ORPH["GOLD ORPHANS<br/>late-arriving dimensions<br/>bind on refresh"]
     CDC["CDC feed (I/U/D + event_ts)"] -->|MERGE incl. WHEN MATCHED DELETE| SILVER
     CDC -->|SCD Type 2| DIM["customers dimension<br/>effective / expiry / is_current"]
     REC["Reconciliation job<br/>source vs Bronze vs Silver vs Gold"] -.->|raises on mismatch| SILVER
@@ -58,8 +71,9 @@ flowchart LR
 
 Incremental loads and CDC land in Silver with Delta `MERGE` keyed on
 `order_id`; re-delivering or late-delivering a day is a content no-op
-(idempotency is test-proven). Design decisions and their trade-offs
-are recorded as ADRs in [`docs/adr/`](docs/adr/).
+(idempotency is test-proven). Gold refreshes incrementally per
+affected order after the first build (ADR 0007). Design decisions
+and their trade-offs are recorded as ADRs in [`docs/adr/`](docs/adr/).
 
 ## Quick start
 
@@ -90,6 +104,12 @@ entry points — see [BENCHMARKS.md](BENCHMARKS.md),
 - **Phase 3** — profile-first performance sprint, plus a 10×
   scale-crossover test added after external review
   ([`benchmarks/results-phase3.md`](benchmarks/results-phase3.md)).
+- **Phase 4** — production-hardening round: Bronze data contract,
+  Gold orphans/PII/incremental refresh, time-travel rollback,
+  per-day + freshness reconciliation, retention policy, and a real
+  public dataset (UCI Online Retail) through the unchanged pipeline
+  ([`benchmarks/results-phase4.md`](benchmarks/results-phase4.md),
+  ADRs [0005](docs/adr/0005-table-format-delta-vs-iceberg.md)–[0007](docs/adr/0007-gold-serving-contract.md)).
 
 ## Local substitutes (honest mapping)
 
@@ -106,7 +126,14 @@ entry points — see [BENCHMARKS.md](BENCHMARKS.md),
 Seven rules declared as data in `src/lakehouse/dq.py` (DQX check
 functions): `order_id_not_null`, `customer_id_not_null`, `order_ts_not_null`,
 `amount_not_null`, `amount_not_negative`, `order_ts_in_range`, and
-uniqueness on `order_id` (first occurrence wins). Failures go to the
+uniqueness on `order_id` (first occurrence wins). Upstream of the
+rules, all four landing tables carry an explicit data contract
+(`pipeline.validate_contract`): a producer that renames or drops a
+contracted column fails the ingest at the Bronze boundary. The
+timestamp window is an era-agnostic contract parameter (2000–2030
+sanity bounds) — it was originally fitted to the synthetic
+generator's era and would have quarantined 100% of the real
+2010–2011 retail feed (Phase 4). Failures go to the
 quarantine Delta table with a `dq_failures` column naming every failed
 rule. The generator injects anomalies at known rates and records ground
 truth, so quarantine counts are verified exactly by the tests
@@ -146,6 +173,9 @@ src/lakehouse/
   cdc.py             CDC apply (MERGE + DELETE), SCD Type 2 customers (idempotent)
   reconcile.py       source/Bronze/Silver/Gold reconciliation (raises on mismatch)
   backfill.py        per-day idempotent MERGE ingest (late/duplicate safe, quarantines)
+  rollback.py        Delta time-travel rollback (restoreToVersion runbook)
+  ingest_real_retail.py  UCI Online Retail (real data) -> landing layout + full run
+  phase4_bench.py    Gold full-rebuild vs incremental-refresh measurement
   airflow_job.py     the Spark job the Airflow consumer DAG runs
   benchmark_merge.py Phase 1 MERGE vs overwrite benchmark
   phase2_bench.py    Phase 2 scenario benchmarks

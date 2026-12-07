@@ -101,6 +101,17 @@ def get_spark(app_name: str = "lakehouse", master: str = "local[2]",
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
         .config("spark.sql.catalog.spark_catalog",
                 "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+        # Retention defaults for every Delta table created in this
+        # session (Phase-4 review fix, ADR 0006): the Delta log is kept
+        # 30 days and deleted files 7 days, so time-travel rollback
+        # (lakehouse.rollback) has a real window to work in and VACUUM
+        # can never silently destroy it. Previously there was no
+        # retention policy at all, and the one VACUUM in the repo used
+        # 0-hour retention in a throwaway benchmark.
+        .config("spark.databricks.delta.properties.defaults"
+                ".deletedFileRetentionDuration", "interval 7 days")
+        .config("spark.databricks.delta.properties.defaults"
+                ".logRetentionDuration", "interval 30 days")
     )
     if s3a:
         # S3A against the local MinIO server, via the IPv6 loopback

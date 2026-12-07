@@ -15,7 +15,7 @@ in airflow/PHASE2.md as the review finding that prompted this fix.
 """
 
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from airflow.providers.standard.operators.python import PythonOperator
@@ -48,8 +48,13 @@ with DAG(
     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
     catchup=False,
     tags=["lakehouse", "phase2"],
+    # Phase-4 guardrails: the job is idempotent and crash/retry-safe by
+    # design (see lakehouse.airflow_job), so retries are safe to enable;
+    # production would also attach an SLA and a failure callback here.
+    default_args={"retries": 2, "retry_delay": timedelta(minutes=1)},
 ) as dag:
     build = PythonOperator(
         task_id="build_gold",
         python_callable=_build_gold,
+        execution_timeout=timedelta(minutes=30),
     )

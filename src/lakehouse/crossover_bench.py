@@ -65,7 +65,9 @@ def build(spark) -> dict[str, str]:
             .alias("order_date"),
             F.col("status"), F.col("total_amount"),
             (F.col("customer_id") + 50_000 * k).alias("customer_id"),
-            F.col("customer_name"), F.col("country"), F.col("item_id"),
+            # Phase 4 removed customer_name from Gold (PII); the bench
+            # copies carry the pseudonymous customer_key instead.
+            F.col("customer_key"), F.col("country"), F.col("item_id"),
             F.col("product_id"), F.col("product_name"), F.col("category"),
             F.col("quantity"), F.col("unit_price"), F.col("line_total")))
     big = copies[0]

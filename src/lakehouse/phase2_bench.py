@@ -246,6 +246,10 @@ def bench_compaction(micro_dir: str, table: str, runs: int = 2) -> dict:
     optimize_s = time.perf_counter() - t0
     after_opt_files = n_data_files()
     t0 = time.perf_counter()
+    # vacuum(0) = 0-hour retention: throwaway-benchmark ONLY. It deletes
+    # every superseded file immediately and destroys time travel; the
+    # production policy is the session default (7-day deleted-file
+    # retention, ADR 0006) — never run this against a real table.
     dt.vacuum(0)
     vacuum_s = time.perf_counter() - t0
     after = {"data_files": n_data_files(), "scan_median_s": scan_time()}

@@ -38,6 +38,52 @@ ITEMS_SCHEMA = StructType([
     StructField("unit_price", DoubleType()),
 ])
 
+CUSTOMERS_SCHEMA = StructType([
+    StructField("customer_id", LongType()),
+    StructField("customer_name", StringType()),
+    StructField("email", StringType()),
+    StructField("country", StringType()),
+    StructField("signup_date", StringType()),
+])
+
+PRODUCTS_SCHEMA = StructType([
+    StructField("product_id", LongType()),
+    StructField("product_name", StringType()),
+    StructField("category", StringType()),
+])
+
+
+class ContractError(ValueError):
+    """A landing file violates the Bronze data contract."""
+
+
+def validate_contract(actual_columns: list[str], schema: StructType,
+                      table: str) -> None:
+    """Bronze-boundary data contract (Phase-4 review fix).
+
+    Every landing table now has an explicit contract schema — previously
+    customers/products were read with `inferSchema` and a renamed or
+    dropped producer column would have flowed silently into Bronze and
+    failed (or worse, nulled) far downstream.
+
+    The check runs on the landing files' actual header row, not on the
+    schema-applied DataFrame: Spark applies a supplied CSV schema
+    positionally and skips the header, so validating the post-read
+    schema would validate our own schema against itself and could
+    never fail (the first version of this check had exactly that bug,
+    caught by its own negative test). A contracted column missing from
+    the header raises `ContractError` at ingest. Extra producer columns
+    are tolerated (additive change), matching the schema-evolution
+    policy on the Silver MERGE path. Types are enforced by the schema
+    read itself: values that do not parse become NULL and are then
+    caught by the DQ not-null rules at the Silver boundary.
+    """
+    missing = [f.name for f in schema.fields if f.name not in actual_columns]
+    if missing:
+        raise ContractError(
+            f"{table}: landing header {actual_columns} is missing "
+            f"contracted column(s) {missing}")
+
 
 def _paths(raw_dir: str | Path, warehouse_dir: str | Path) -> dict[str, str]:
     raw, wh = Path(raw_dir), Path(warehouse_dir)
@@ -53,6 +99,7 @@ def _paths(raw_dir: str | Path, warehouse_dir: str | Path) -> dict[str, str]:
         "silver_orders": str(wh / "silver" / "orders"),
         "quarantine": str(wh / "silver" / "quarantine"),
         "gold_obt": str(wh / "gold" / "obt"),
+        "gold_orphans": str(wh / "gold" / "orphans"),
     }
 
 
@@ -66,15 +113,24 @@ def _read_csv(spark: SparkSession, path: str, schema: StructType | None = None):
 
 
 def load_bronze(spark: SparkSession, p: dict[str, str]) -> dict[str, int]:
-    """Ingest raw landing files into Bronze Delta tables, as-is."""
+    """Ingest raw landing files into Bronze Delta tables, as-is.
+
+    All four tables are read against their contract schema and validated
+    (`validate_contract`) before anything is written: a producer that
+    renames or drops a contracted column fails the ingest here, at the
+    boundary, instead of corrupting a downstream layer.
+    """
     counts = {}
     jobs = [
-        ("bronze_orders", _read_csv(spark, p["raw_orders"], ORDERS_SCHEMA)),
-        ("bronze_items", _read_csv(spark, p["raw_items"], ITEMS_SCHEMA)),
-        ("bronze_customers", _read_csv(spark, p["raw_customers"])),
-        ("bronze_products", _read_csv(spark, p["raw_products"])),
+        ("bronze_orders", p["raw_orders"], ORDERS_SCHEMA),
+        ("bronze_items", p["raw_items"], ITEMS_SCHEMA),
+        ("bronze_customers", p["raw_customers"], CUSTOMERS_SCHEMA),
+        ("bronze_products", p["raw_products"], PRODUCTS_SCHEMA),
     ]
-    for name, df in jobs:
+    for name, raw_path, schema in jobs:
+        header = spark.read.option("header", True).csv(raw_path).columns
+        validate_contract(header, schema, name)
+        df = _read_csv(spark, raw_path, schema)
         df = (df.withColumn("_source_file", F.input_file_name())
               .withColumn("_ingested_at", F.current_timestamp()))
         df.write.format("delta").mode("overwrite").save(p[name])
@@ -94,39 +150,171 @@ def build_silver(spark: SparkSession, p: dict[str, str]) -> dict[str, int]:
     return {"silver_orders": silver.count(), "quarantine": quarantine.count()}
 
 
-def build_gold(spark: SparkSession, p: dict[str, str]) -> dict[str, int]:
-    """Denormalize Silver orders + items + customers + products into the OBT."""
-    orders = spark.read.format("delta").load(p["silver_orders"]).alias("o")
+def _obt_rows(spark: SparkSession, p: dict[str, str],
+              orders: DataFrame) -> tuple[DataFrame, DataFrame]:
+    """Join one set of Silver orders into OBT rows + orphan rows.
+
+    Phase-4 review fixes, all in this one place so the full build and
+    the incremental refresh can never drift apart:
+
+    - Dimension joins are LEFT joins. The previous inner joins silently
+      dropped any order whose customer or product row had not landed
+      yet (late-arriving dimension) — the order vanished from Gold with
+      no trace. Such lines now go to the Gold orphans table with a
+      reason, are excluded from the OBT explicitly, and bind on a later
+      build/refresh once the dimension arrives (regression-tested).
+    - PII: `customer_name` (and `email`, which never left Bronze) no
+      longer reaches the BI-facing Gold table. Gold carries the raw
+      `customer_id` only as the join/reconciliation key plus a
+      pseudonymous `customer_key` (SHA-256 of the id) for BI use; direct
+      identifiers stay in the restricted dimension (ADR 0007).
+    - Dimension tables carry no DQ pass, so they are de-duplicated on
+      the join key first: a duplicated dimension row would otherwise
+      fan the OBT out and inflate line_total. The OBT grain is one row
+      per order *item*; orders with no items do not appear (that is
+      what an item-level OBT means) — they are a grain exclusion, not
+      orphans, and reconciliation accounts for them separately.
+    """
     items = spark.read.format("delta").load(p["bronze_items"]).alias("i")
-    # Dimension tables are read with inferred schema and carry no DQ pass,
-    # so de-duplicate on the join key before joining: a duplicated
-    # dimension row would otherwise fan the OBT out and inflate
-    # line_total. The OBT grain is one row per order *item*; orders with
-    # no items do not appear (that is what an item-level OBT means).
     customers = (spark.read.format("delta").load(p["bronze_customers"])
-                 .select("customer_id", "customer_name", "country")
+                 .select("customer_id", "country")
                  .dropDuplicates(["customer_id"]).alias("c"))
     products = (spark.read.format("delta").load(p["bronze_products"])
                 .select("product_id", "product_name", "category")
                 .dropDuplicates(["product_id"]).alias("pr"))
-    obt = (orders
-           .join(items, "order_id")
-           .join(customers, "customer_id")
-           .join(products, "product_id")
+    joined = (orders.alias("o")
+              .join(items, "order_id")
+              .join(customers, "customer_id", "left")
+              .join(products, "product_id", "left"))
+    missing_customer = F.col("c.customer_id").isNull()
+    missing_product = F.col("pr.product_id").isNull()
+    reason = (F.when(missing_customer & missing_product,
+                     F.lit("missing_customer+product"))
+              .when(missing_customer, F.lit("missing_customer"))
+              .when(missing_product, F.lit("missing_product")))
+    orphans = (joined.filter(missing_customer | missing_product)
+               .select("order_id", "item_id", "customer_id", "product_id",
+                       reason.alias("orphan_reason")))
+    obt = (joined.filter(~(missing_customer | missing_product))
            .withColumn("line_total",
                        F.round(F.col("quantity") * F.col("unit_price"), 2))
            .withColumn("order_date", F.to_date("order_ts"))
+           .withColumn("customer_key",
+                       F.sha2(F.col("customer_id").cast("string"), 256))
            .select("order_id", "order_ts", "order_date", "status",
                    "total_amount",
-                   "customer_id", "customer_name", "country",
+                   "customer_id", "customer_key", "country",
                    "item_id", "product_id", "product_name", "category",
                    "quantity", "unit_price", "line_total"))
+    return obt, orphans
+
+
+def build_gold(spark: SparkSession, p: dict[str, str]) -> dict[str, int]:
+    """Full Gold build: OBT + orphans from all of Silver (overwrite)."""
+    orders = spark.read.format("delta").load(p["silver_orders"])
+    obt, orphans = _obt_rows(spark, p, orders)
     # Phase 3 (measured): partitioning Gold by order_date cuts the bytes
     # scanned by the date-range BI query 38.9 MB -> 5.8 MB (6.7x) via
     # partition pruning; see benchmarks/results-phase3.md.
     (obt.write.format("delta").mode("overwrite")
      .partitionBy("order_date").save(p["gold_obt"]))
-    return {"gold_obt": obt.count()}
+    orphans.write.format("delta").mode("overwrite").save(p["gold_orphans"])
+    return {"gold_obt": obt.count(), "gold_orphans": orphans.count()}
+
+
+def build_gold_incremental(spark: SparkSession, p: dict[str, str],
+                           order_ids: list[int]) -> dict[str, int]:
+    """Refresh Gold for just `order_ids` (Phase-4 review fix).
+
+    The full build rewrites the whole OBT on every run — correct at
+    demo scale, but production Gold loads are incremental. This path
+    recomputes OBT + orphan rows for the affected orders only, deletes
+    their existing Gold rows, and appends the fresh ones (delete+append
+    per order, the same partition-move-safe pattern as the Silver
+    MERGE). A test proves the result is checksum-identical to a full
+    rebuild. MEASURED WARNING (Phase 4 bench): for a whole day's
+    orders this path is 5.1x slower than the full rebuild — per-order
+    deletes rewrite every file they touch. It remains the right tool
+    for small, scattered correction sets; for day-grain batches use
+    `build_gold_partition_refresh`. Falls back to a full build when
+    Gold does not exist.
+    """
+    if not order_ids:
+        obt = spark.read.format("delta").load(p["gold_obt"])
+        orphans = spark.read.format("delta").load(p["gold_orphans"])
+        return {"gold_obt": obt.count(), "gold_orphans": orphans.count()}
+    if not DeltaTable.isDeltaTable(spark, p["gold_obt"]):
+        return build_gold(spark, p)
+    ids = [int(i) for i in order_ids]
+    orders = (spark.read.format("delta").load(p["silver_orders"])
+              .filter(F.col("order_id").isin(ids)))
+    obt_new, orphans_new = _obt_rows(spark, p, orders)
+    for path, fresh, partitioned in (
+            (p["gold_obt"], obt_new, True),
+            (p["gold_orphans"], orphans_new, False)):
+        if not DeltaTable.isDeltaTable(spark, path):
+            writer = fresh.write.format("delta").mode("overwrite")
+            if partitioned:
+                writer = writer.partitionBy("order_date")
+            writer.save(path)
+            continue
+        DeltaTable.forPath(spark, path).delete(F.col("order_id").isin(ids))
+        if fresh.limit(1).count():
+            writer = fresh.write.format("delta").mode("append")
+            if partitioned:
+                writer = writer.partitionBy("order_date")
+            writer.save(path)
+    obt = spark.read.format("delta").load(p["gold_obt"])
+    orphans = spark.read.format("delta").load(p["gold_orphans"])
+    return {"gold_obt": obt.count(), "gold_orphans": orphans.count()}
+
+
+def build_gold_partition_refresh(spark: SparkSession, p: dict[str, str],
+                                 dates: list) -> dict[str, int]:
+    """Refresh Gold for whole `order_date` partitions via replaceWhere.
+
+    This is the production-shaped incremental path, added after the
+    per-order path was measured (Phase 4 bench): delete+append per
+    order cost a median 83.2 s for one day — 5.1x SLOWER than the
+    16.3 s full rebuild — because each Delta delete rewrites the files
+    it touches and the per-order path pays that plus many small jobs.
+    Partition overwrite (`replaceWhere` on the partition column)
+    rewrites only the affected dates' partitions in one write pass,
+    which is how real Gold loads are usually incrementaled when the
+    batch grain is a day. Orphans for the affected orders are still
+    refreshed per order (the orphans table is small by definition).
+    Falls back to a full build when Gold does not exist.
+    """
+    if not dates:
+        obt = spark.read.format("delta").load(p["gold_obt"])
+        orphans = spark.read.format("delta").load(p["gold_orphans"])
+        return {"gold_obt": obt.count(), "gold_orphans": orphans.count()}
+    if not DeltaTable.isDeltaTable(spark, p["gold_obt"]):
+        return build_gold(spark, p)
+    date_strs = [str(d) for d in dates]
+    silver = spark.read.format("delta").load(p["silver_orders"])
+    orders = silver.filter(F.col("order_ts").cast("date").isin(
+        [F.lit(d).cast("date") for d in date_strs]))
+    obt_new, orphans_new = _obt_rows(spark, p, orders)
+    predicate = "order_date IN (" + ", ".join(
+        f"'{d}'" for d in date_strs) + ")"
+    (obt_new.write.format("delta").mode("overwrite")
+     .option("replaceWhere", predicate)
+     .partitionBy("order_date").save(p["gold_obt"]))
+    day_ids = [r["order_id"] for r in orders.select("order_id").collect()]
+    if day_ids:
+        if DeltaTable.isDeltaTable(spark, p["gold_orphans"]):
+            DeltaTable.forPath(spark, p["gold_orphans"]).delete(
+                F.col("order_id").isin(day_ids))
+            if orphans_new.limit(1).count():
+                orphans_new.write.format("delta").mode("append") \
+                    .save(p["gold_orphans"])
+        else:
+            orphans_new.write.format("delta").mode("overwrite") \
+                .save(p["gold_orphans"])
+    obt = spark.read.format("delta").load(p["gold_obt"])
+    orphans = spark.read.format("delta").load(p["gold_orphans"])
+    return {"gold_obt": obt.count(), "gold_orphans": orphans.count()}
 
 
 def run_pipeline(spark: SparkSession, raw_dir: str | Path,

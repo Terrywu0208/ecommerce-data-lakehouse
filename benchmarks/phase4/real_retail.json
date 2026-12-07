@@ -1,0 +1,67 @@
+{
+  "source": {
+    "source_lines": 541909,
+    "invoices": 25900,
+    "cancel_invoices": 3836,
+    "adjust_invoices": 3,
+    "lines_without_customer": 135080,
+    "orders_without_customer": 3710,
+    "negative_total_orders": 3838,
+    "customers": 4372,
+    "products": 4070
+  },
+  "pipeline_counts": {
+    "bronze_orders": 25900,
+    "bronze_items": 541909,
+    "bronze_customers": 4372,
+    "bronze_products": 4070,
+    "silver_orders": 18536,
+    "quarantine": 7364,
+    "gold_obt": 397924,
+    "gold_orphans": 0
+  },
+  "quarantine_by_rule": {
+    "amount_not_negative": 3838,
+    "customer_id_not_null": 3710
+  },
+  "gold_orphans": 0,
+  "reconciliation_ok": true,
+  "reconciliation_layers": {
+    "source": {
+      "rows": 25900,
+      "sum_total_amount": 9747747.93
+    },
+    "bronze": {
+      "rows": 25900,
+      "sum_total_amount": 9747747.93
+    },
+    "silver": {
+      "rows": 18536,
+      "sum_total_amount": 8911407.9
+    },
+    "quarantine": {
+      "rows": 7364,
+      "sum_total_amount": 836340.03
+    },
+    "gold_distinct_orders": {
+      "rows": 18536,
+      "sum_total_amount": 8911407.9
+    },
+    "orphan_distinct_orders": {
+      "rows": 0,
+      "sum_total_amount": 0.0
+    },
+    "silver_with_items": {
+      "rows": 18536,
+      "sum_total_amount": 8911407.9
+    },
+    "gold_lines": {
+      "rows": 397924,
+      "sum_total_amount": 8911407.9
+    },
+    "expected_lines": {
+      "rows": 397924,
+      "sum_total_amount": 8911407.9
+    }
+  }
+}
