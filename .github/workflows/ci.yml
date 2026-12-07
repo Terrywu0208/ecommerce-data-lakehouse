@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt ruff==0.17.6
+      - name: Fetch Delta/S3A jars (pinned, checksum-verified)
+        run: bash scripts/fetch_deps.sh
+      - name: Lint
+        run: .venv/bin/ruff check src tests
+      - name: Tests (all suites except the MinIO-dependent S3A test)
+        run: |
+          PYTHONPATH=src .venv/bin/python -m pytest \
+            tests/test_pipeline.py tests/test_phase3_perf.py \
+            tests/test_phase2_cdc.py tests/test_phase2_backfill.py \
+            tests/test_airflow_job.py tests/test_phase2_partitioned.py \
+            tests/test_phase2_schema.py tests/test_phase2_skew_compaction.py -q
