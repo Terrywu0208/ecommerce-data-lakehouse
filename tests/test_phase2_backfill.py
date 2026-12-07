@@ -44,6 +44,26 @@ def fixture(tmp_path_factory):
     return {"base": base, "raw": raw}
 
 
+def test_ingest_day_quarantines_bad_rows_instead_of_blocking(spark, fixture,
+                                                             tmp_path):
+    """Regression (round-1 review): the incremental path used to raise on
+    any DQ failure, letting one bad row block a whole day; it must behave
+    like the batch pipeline — quarantine the bad row, ingest the rest."""
+    day = tmp_path / "orders_bad.csv"
+    day.write_text(
+        "order_id,customer_id,order_ts,status,total_amount,source_row_no\n"
+        "1,10,2024-03-01 10:00:00,PAID,50.0,1\n"
+        "2,10,2024-03-01 11:00:00,PAID,60.0,2\n"
+        "3,10,2024-03-01 12:00:00,PAID,-5.0,3\n")
+    silver = str(tmp_path / "wh" / "silver" / "orders")
+    result = ingest_orders_day(spark, str(day), silver)
+    assert result["quarantined"] == 1
+    assert spark.read.format("delta").load(silver).count() == 2
+    quarantine = spark.read.format("delta").load(
+        str(tmp_path / "wh" / "silver" / "quarantine"))
+    assert quarantine.count() == 1
+
+
 def test_backfill_with_duplicate_and_late_day_matches_baseline(spark, fixture):
     raw = fixture["raw"]
     # baseline: one clean pipeline run
@@ -68,3 +88,42 @@ def test_backfill_with_duplicate_and_late_day_matches_baseline(spark, fixture):
 
     assert _checksum(spark, silver) == base_silver
     assert _checksum(spark, p_bf["gold_obt"], gold=True) == base_gold
+
+
+def test_ingest_day_redelivery_does_not_duplicate_quarantine(
+        spark, fixture, tmp_path):
+    """Regression (round-2 review): re-delivering a file with a bad row
+    is a no-op for quarantine too, not only for Silver."""
+    from pathlib import Path
+    day = tmp_path / "orders_bad2.csv"
+    day.write_text(
+        "order_id,customer_id,order_ts,status,total_amount,source_row_no\n"
+        "11,10,2024-03-01 10:00:00,PAID,50.0,1\n"
+        "12,10,2024-03-01 12:00:00,PAID,-5.0,3\n")
+    silver = str(tmp_path / "wh2" / "silver" / "orders")
+    ingest_orders_day(spark, str(day), silver)
+    ingest_orders_day(spark, str(day), silver)  # redelivery
+    qpath = str(Path(silver).parent / "quarantine")
+    q = spark.read.format("delta").load(qpath)
+    assert q.count() == 1
+
+
+def test_ingest_day_null_order_id_quarantined_and_idempotent(
+        spark, fixture, tmp_path):
+    """Regression (round-3 review): a NULL order_id row is quarantined
+    by the order_id_not_null rule (round-2 fix, previously untested),
+    and redelivery does not duplicate it in quarantine."""
+    from pathlib import Path
+    day = tmp_path / "orders_nullid.csv"
+    day.write_text(
+        "order_id,customer_id,order_ts,status,total_amount,source_row_no\n"
+        "21,10,2024-03-01 10:00:00,PAID,50.0,1\n"
+        ",10,2024-03-01 11:00:00,PAID,60.0,2\n")
+    silver = str(tmp_path / "wh3" / "silver" / "orders")
+    r1 = ingest_orders_day(spark, str(day), silver)
+    assert r1["quarantined"] == 1
+    ingest_orders_day(spark, str(day), silver)  # redelivery
+    qpath = str(Path(silver).parent / "quarantine")
+    q = spark.read.format("delta").load(qpath)
+    assert q.count() == 1
+    assert "order_id_not_null" in q.collect()[0]["dq_failures"]

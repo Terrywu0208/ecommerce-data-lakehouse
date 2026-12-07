@@ -16,8 +16,7 @@ from pathlib import Path
 from delta.tables import DeltaTable
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
-from pyspark.sql.types import (DoubleType, LongType, StringType, StructField,
-                               StructType)
+from pyspark.sql.types import DoubleType, LongType, StringType, StructField, StructType
 
 from lakehouse import dq
 from lakehouse.spark_session import get_spark
@@ -99,10 +98,17 @@ def build_gold(spark: SparkSession, p: dict[str, str]) -> dict[str, int]:
     """Denormalize Silver orders + items + customers + products into the OBT."""
     orders = spark.read.format("delta").load(p["silver_orders"]).alias("o")
     items = spark.read.format("delta").load(p["bronze_items"]).alias("i")
+    # Dimension tables are read with inferred schema and carry no DQ pass,
+    # so de-duplicate on the join key before joining: a duplicated
+    # dimension row would otherwise fan the OBT out and inflate
+    # line_total. The OBT grain is one row per order *item*; orders with
+    # no items do not appear (that is what an item-level OBT means).
     customers = (spark.read.format("delta").load(p["bronze_customers"])
-                 .select("customer_id", "customer_name", "country").alias("c"))
+                 .select("customer_id", "customer_name", "country")
+                 .dropDuplicates(["customer_id"]).alias("c"))
     products = (spark.read.format("delta").load(p["bronze_products"])
-                .select("product_id", "product_name", "category").alias("pr"))
+                .select("product_id", "product_name", "category")
+                .dropDuplicates(["product_id"]).alias("pr"))
     obt = (orders
            .join(items, "order_id")
            .join(customers, "customer_id")
@@ -134,7 +140,13 @@ def run_pipeline(spark: SparkSession, raw_dir: str | Path,
 
 
 def clean_delta_feed(spark: SparkSession, delta_csv_glob: str) -> DataFrame:
-    """Read a raw orders delta CSV and apply the same typing + DQ rules."""
+    """Read a raw orders delta CSV and apply the same typing + DQ rules.
+
+    Fail-fast contract (deliberate): benchmark/test feeds are generated
+    clean, so any DQ failure here is a generator bug and raises. The
+    production-shaped ingest path is `backfill.ingest_orders_day`, which
+    instead quarantines bad rows and proceeds.
+    """
     raw = _read_csv(spark, delta_csv_glob, ORDERS_SCHEMA)
     typed = raw.withColumn("order_ts", F.to_timestamp("order_ts"))
     valid, bad = dq.apply_rules(typed)
@@ -151,17 +163,63 @@ def apply_delta_merge(spark: SparkSession, target_path: str,
 
     When `partition_col` is given (and present on both sides), it is added
     to the merge condition so Delta can prune the target scan to the
-    partitions the feed touches. Phase 3 (measured, 1.97M-row partitioned
-    Silver, one-day feed): median MERGE wall time 14.61 s -> 7.63 s and
-    Delta scanTimeMs 11,330 -> 5,313; rows copied unchanged. See
-    benchmarks/results-phase3.md.
+    partitions the feed touches. Effect on scan time and wall time is
+    measured in benchmarks/results-phase3.md (see the MERGE A/B table;
+    per-run values are reported there, not a single best run).
+
+    Partition-moving corrections: if a feed row's `order_id` already
+    exists in the target under a *different* partition value, a
+    predicate-only merge condition would never match it and would insert
+    a duplicate. Such rows are therefore deleted from the target first
+    and re-inserted by the merge (delete+insert, the standard handling
+    for partition-key changes); the returned metrics include
+    `rows_deleted_partition_move`. Regression-tested in
+    tests/test_phase3_perf.py.
+
+    Preconditions and limits (round-2 review):
+    - The feed is de-duplicated on `order_id` first (latest
+      `source_row_no` wins when present): a feed carrying both the old-
+      and new-partition row for one order would otherwise insert both
+      after the pre-delete.
+    - The delete and the MERGE are two separate Delta commits, not one
+      atomic operation: a crash between them leaves the moved orders
+      deleted until the same feed is re-run (the re-run restores them,
+      because the merge then inserts them as unmatched). Likewise the
+      moved-id list is collected to the driver, which bounds this path
+      to feeds whose moved set fits in driver memory.
+    - `delta_df` must be an independent dataset (a file/feed), not a
+      live view of the target table — the pre-delete would change what a
+      self-referential view returns when the merge re-reads it.
 
     Returns the Delta operation metrics of the MERGE (rows updated/inserted).
     """
+    from pyspark.sql import Window
+    order = (F.col("source_row_no").desc_nulls_last()
+             if "source_row_no" in delta_df.columns else F.col("order_id"))
+    delta_df = (delta_df.withColumn("__rn", F.row_number().over(
+        Window.partitionBy("order_id").orderBy(order)))
+        .filter(F.col("__rn") == 1).drop("__rn"))
+    target = DeltaTable.forPath(spark, target_path)
+    moved = 0
+    if partition_col is not None:
+        target_cols = target.toDF().columns
+        if partition_col not in target_cols or partition_col not in delta_df.columns:
+            raise ValueError(
+                f"partition_col {partition_col!r} must exist on both sides "
+                f"(target: {target_cols}; feed: {delta_df.columns})")
+        s_part, t_part = F.col(f"s.{partition_col}"), F.col(f"t.{partition_col}")
+        differs = (s_part.isNull() != t_part.isNull()) | (s_part != t_part)
+        moving_ids = [r["order_id"] for r in (
+            delta_df.alias("s")
+            .join(target.toDF().alias("t"), "order_id")
+            .filter(differs)
+            .select("s.order_id").distinct().collect())]
+        if moving_ids:
+            target.delete(F.col("order_id").isin(moving_ids))
+            moved = len(moving_ids)
     condition = "t.order_id = s.order_id"
     if partition_col is not None:
         condition += f" AND t.{partition_col} = s.{partition_col}"
-    target = DeltaTable.forPath(spark, target_path)
     (target.alias("t")
      .merge(delta_df.alias("s"), condition)
      .whenMatchedUpdateAll()
@@ -169,7 +227,9 @@ def apply_delta_merge(spark: SparkSession, target_path: str,
      .execute())
     hist = DeltaTable.forPath(spark, target_path).history(1).collect()[0]
     metrics = hist["operationMetrics"] or {}
-    return {k: int(v) for k, v in metrics.items()}
+    out = {k: int(v) for k, v in metrics.items()}
+    out["rows_deleted_partition_move"] = moved
+    return out
 
 
 def main() -> None:

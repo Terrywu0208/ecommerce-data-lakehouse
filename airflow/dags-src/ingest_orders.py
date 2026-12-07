@@ -1,9 +1,11 @@
-"""DAG A: ingest_orders -- lightweight landing producer (no Spark).
+"""DAG A: ingest_orders -- landing producer (no Spark in this task).
 
-Writes one small CSV batch into ``airflow/data/landing/`` and declares the
-Silver orders dataset as an Airflow Asset outlet. A successful run emits an
-asset event for ``delta://silver/orders``, which is what schedules the
-downstream ``build_gold`` DAG.
+Writes one real, pipeline-schema orders batch (24 orders + their order
+items, unique ids across runs) into ``airflow/data/landing/`` and
+declares the Silver orders dataset as an Airflow Asset outlet. A
+successful run emits an asset event for ``delta://silver/orders``,
+which schedules the downstream ``build_gold`` DAG; that DAG's Spark job
+ingests the batch into Silver and rebuilds Gold.
 """
 
 import sys

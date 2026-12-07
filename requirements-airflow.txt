@@ -1,0 +1,4 @@
+# Airflow runs in its own venv (.venv-airflow) — see airflow/PHASE2.md
+# "How to restart" for the full setup. Pinned to the version the asset
+# scheduling + hot-reload proofs were run with.
+apache-airflow==3.4.0

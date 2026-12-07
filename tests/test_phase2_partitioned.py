@@ -13,8 +13,8 @@ import pytest
 from pyspark.sql import functions as F
 
 from lakehouse.backfill import build_silver_partitioned
-from lakehouse.generate_data import generate_all
 from lakehouse.gen_phase2 import write_partition_feed
+from lakehouse.generate_data import generate_all
 from lakehouse.pipeline import ORDERS_SCHEMA, _read_csv, apply_delta_merge, clean_delta_feed
 from lakehouse.spark_session import get_spark
 

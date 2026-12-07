@@ -1,0 +1,11 @@
+airflow/data/warehouse/_last_airflow_job.json after the asset_triggered build_gold run
+(the consumer task ran the real Spark job: batch ingested into Silver via the DQ/MERGE path,
+Gold OBT rebuilt — 24 orders landed, 36 OBT rows = the batch item lines):
+
+{
+  "new_batches": [
+    "orders_batch_0001.csv"
+  ],
+  "silver_orders": 24,
+  "gold_obt": 36
+}

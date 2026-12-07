@@ -15,11 +15,17 @@ import pytest
 from pyspark.sql import functions as F
 
 from lakehouse.backfill import build_silver_partitioned
-from lakehouse.generate_data import generate_all
 from lakehouse.gen_phase2 import write_partition_feed
-from lakehouse.pipeline import (ORDERS_SCHEMA, _paths, _read_csv,
-                                apply_delta_merge, build_gold, clean_delta_feed,
-                                load_bronze)
+from lakehouse.generate_data import generate_all
+from lakehouse.pipeline import (
+    ORDERS_SCHEMA,
+    _paths,
+    _read_csv,
+    apply_delta_merge,
+    build_gold,
+    clean_delta_feed,
+    load_bronze,
+)
 from lakehouse.spark_session import get_spark
 
 
@@ -81,6 +87,38 @@ def test_merge_partition_predicate_matches_plain(spark, setup):
         assert m_plain[key] == m_pred[key], key
 
 
+def test_merge_partition_move_does_not_duplicate(spark, setup):
+    """Regression (round-1 review): a correction that moves an order to a
+    different order_date must update in place, not insert a duplicate —
+    a predicate-only merge condition can never match the old partition."""
+    target = _fresh_copy(spark, setup, "merge_move")
+    before = spark.read.format("delta").load(target)
+    n_before = before.count()
+    victim = (before.filter(F.col("order_date") == date(2024, 3, 1))
+              .orderBy("order_id").limit(1))
+    victim_id = victim.collect()[0]["order_id"]
+    feed = (victim
+            .withColumn("order_ts", F.expr("order_ts + interval 1 day"))
+            .withColumn("order_date", F.expr("order_date + interval 1 day"))
+            .withColumn("status", F.lit("CORRECTED")))
+    # Materialize the feed to a file before merging: a feed that is a
+    # live view of the target would re-read the target after the
+    # partition-move delete and silently change rows (real feeds are
+    # files; this keeps the test honest to that).
+    feed_path = str(setup["wh"] / "move_feed")
+    feed.write.format("delta").mode("overwrite").save(feed_path)
+    feed = spark.read.format("delta").load(feed_path)
+    metrics = apply_delta_merge(spark, target, feed,
+                                partition_col="order_date")
+    assert metrics["rows_deleted_partition_move"] == 1
+    after = spark.read.format("delta").load(target)
+    assert after.count() == n_before
+    assert after.count() == after.select("order_id").distinct().count()
+    row = after.filter(F.col("order_id") == victim_id).collect()[0]
+    assert row["order_date"] == date(2024, 3, 2)
+    assert row["status"] == "CORRECTED"
+
+
 def test_gold_partitioned_by_order_date(spark, setup, tmp_path_factory):
     base = tmp_path_factory.mktemp("p3gold")
     raw, wh = setup["raw"], base / "wh"
@@ -100,3 +138,32 @@ def test_gold_partitioned_by_order_date(spark, setup, tmp_path_factory):
     # partitioned layout on disk: one directory per order_date
     part_dirs = {d.name for d in (wh / "gold" / "obt").glob("order_date=*")}
     assert len(part_dirs) == 3
+
+
+def test_merge_feed_with_old_and_new_partition_rows(spark, setup):
+    """Regression (round-2 review): a feed carrying BOTH the old-date
+    and new-date row for one order must not insert both after the
+    partition-move pre-delete; the feed is de-duplicated on order_id
+    (latest source_row_no wins) first."""
+    target = _fresh_copy(spark, setup, "merge_move_dupfeed")
+    before = spark.read.format("delta").load(target)
+    n_before = before.count()
+    victim = (before.filter(F.col("order_date") == date(2024, 3, 1))
+              .orderBy("order_id").limit(1))
+    victim_id = victim.collect()[0]["order_id"]
+    old_row = victim.withColumn("source_row_no", F.lit(1))
+    new_row = (victim
+               .withColumn("order_ts", F.expr("order_ts + interval 1 day"))
+               .withColumn("order_date", F.expr("order_date + interval 1 day"))
+               .withColumn("status", F.lit("CORRECTED"))
+               .withColumn("source_row_no", F.lit(2)))
+    feed = old_row.unionByName(new_row)
+    feed_path = str(setup["wh"] / "move_dup_feed")
+    feed.write.format("delta").mode("overwrite").save(feed_path)
+    feed = spark.read.format("delta").load(feed_path)
+    apply_delta_merge(spark, target, feed, partition_col="order_date")
+    after = spark.read.format("delta").load(target)
+    assert after.count() == n_before
+    assert after.count() == after.select("order_id").distinct().count()
+    row = after.filter(F.col("order_id") == victim_id).collect()[0]
+    assert row["status"] == "CORRECTED"

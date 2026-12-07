@@ -1,10 +1,13 @@
+# Template for the local Airflow config. Copy to airflow.cfg (gitignored:
+# it will contain a generated jwt_secret) and replace <REPO> with the
+# absolute path of your clone.
 [core]
-dags_folder = /home/hatch/workspace/lakehouse-repro/airflow/dags-live
+dags_folder = <REPO>/airflow/dags-live
 executor = LocalExecutor
 load_examples = False
 
 [database]
-sql_alchemy_conn = sqlite:////home/hatch/workspace/lakehouse-repro/airflow/airflow.db
+sql_alchemy_conn = sqlite:///<REPO>/airflow/airflow.db
 
 [api]
 base_url = http://127.0.0.1:8080

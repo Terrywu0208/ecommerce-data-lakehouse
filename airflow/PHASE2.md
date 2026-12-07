@@ -1,5 +1,17 @@
 # Phase 2 — Airflow orchestration (local proof) + K8s deploy artifacts
 
+> **Current state (2026-12-06, after the round-1/round-2 review fixes):**
+> the DAGs now run the real pipeline — the producer lands 24-order
+> pipeline-schema batches and the consumer runs `lakehouse.airflow_job`
+> (Silver ingest + Gold rebuild, crash/retry-safe). The sections below
+> describe the Phase 2 proof **as originally run**, when the consumer
+> was a marker-file proof-of-pattern; they are kept as the historical
+> record of the Asset-scheduling and hot-reload evidence (that evidence
+> is about Airflow's scheduling behaviour, which the fix did not
+> change). The current-state description is the final section,
+> "Round-1 review fix", plus `../src/lakehouse/airflow_job.py`.
+
+
 Phase 2 adds the orchestration layer that Phase 1 (see `../README.md`)
 explicitly left out: Apache Airflow DAGs, **asset-based scheduling**, a
 **GitSync-style DAG delivery** flow, and a **DAG hot-reload proof** — all run
@@ -16,7 +28,7 @@ deploy artifacts under `../deploy/k8s/` and was **not** executed here.
 | Config | `airflow/airflow.cfg` (template: `airflow.cfg.example`); `AIRFLOW_HOME` = this `airflow/` directory; `dags_folder` = `airflow/dags-live/` |
 | DAG delivery | `dags-src/` is the editable source → pushed to bare repo `airflow/dags.git` → `sync_dags.sh` clones/pulls it into `airflow/dags-live/`, which is what Airflow reads. This mirrors the production git-sync sidecar (see deploy section) |
 
-### The two DAGs (`dags-src/`)
+### The two DAGs (`dags-src/`) — as originally run (superseded, see banner)
 
 - **`ingest_orders`** (producer, `schedule=None`): a `PythonOperator` running
   `scripts/append_batch.py`, which writes one small CSV batch (3 rows) into
@@ -162,3 +174,27 @@ The mapping to the local proof is one-to-one: git-sync sidecar ↔
 `sync_dags.sh` + `dags.git`; KubernetesExecutor task pods ↔ LocalExecutor;
 ECR image ↔ the local `.venv-airflow`. The DAG code itself is unchanged
 between the two.
+
+## Round-1 review fix (2026-12-06): the DAGs now run the real pipeline
+
+An external review's top finding was that the Phase 2 orchestration was
+a proof-of-pattern only: the producer landed the same 3 hardcoded rows
+in a schema the pipeline could not ingest, and the consumer wrote a
+marker file instead of building Gold. Fixed and re-proven:
+
+- `scripts/append_batch.py` now writes real batches: 24 orders + their
+  order items per run, exactly `pipeline.ORDERS_SCHEMA`, unique
+  order_ids across runs (state file), `total_amount` = the sum of the
+  order's item lines.
+- The consumer task now runs `lakehouse.airflow_job` (subprocess into
+  the repo's main venv): seeds Bronze dims, ingests each new batch
+  into Silver through the DQ/MERGE path (`backfill.ingest_orders_day`),
+  appends items to Bronze, and rebuilds the Gold OBT with
+  `pipeline.build_gold`. Processed batches are tracked so a re-trigger
+  never double-appends items.
+- Live re-proof (evidence/15, 16): `ingest_orders` manual run success
+  → `build_gold` run `asset_triggered__2026-12-06T11:51:06...` success;
+  the job report shows batch 1 ingested — Silver 24 orders, Gold 36
+  OBT rows. A second cycle was interrupted by a sandbox restart
+  mid-job (documented in evidence/15); two-batch accumulation is
+  covered by `tests/test_airflow_job.py`.

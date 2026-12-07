@@ -27,7 +27,13 @@ from delta.tables import DeltaTable
 from pyspark.sql import functions as F
 
 from lakehouse.backfill import build_silver_partitioned
-from lakehouse.pipeline import ITEMS_SCHEMA, ORDERS_SCHEMA, _read_csv, apply_delta_merge, clean_delta_feed
+from lakehouse.pipeline import (
+    ITEMS_SCHEMA,
+    ORDERS_SCHEMA,
+    _read_csv,
+    apply_delta_merge,
+    clean_delta_feed,
+)
 from lakehouse.spark_session import get_spark
 
 OUT = Path("data/phase2")
@@ -293,8 +299,12 @@ def bench_s3(local_csv: str, s3_path: str) -> dict:
 
 # ------------------------------------------------------- scenario 2 support
 def bench_functional(raw: str, wh: str, cdc_dir: str) -> dict:
-    from lakehouse.cdc import (apply_customers_cdc_scd2, apply_orders_cdc,
-                               build_customer_scd2_initial, read_orders_cdc)
+    from lakehouse.cdc import (
+        apply_customers_cdc_scd2,
+        apply_orders_cdc,
+        build_customer_scd2_initial,
+        read_orders_cdc,
+    )
     from lakehouse.reconcile import reconcile
 
     spark = get_spark("p2-functional", driver_memory="1500m")

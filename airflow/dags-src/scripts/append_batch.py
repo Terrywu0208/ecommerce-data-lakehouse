@@ -1,36 +1,83 @@
 """Append one small synthetic orders batch to the landing zone.
 
-Standalone helper used by the ``ingest_orders`` DAG. Deliberately Spark-free:
-it writes a single small CSV batch file (a handful of order rows) into
-``airflow/data/landing/`` and prints row/file counts so the Airflow task log
-shows exactly what landed. The real Bronze -> Silver Delta load is the
-Phase 1 pipeline in ``src/lakehouse``; this script only simulates the arrival
-of a new batch so the asset event can fire.
+Used by the ``ingest_orders`` DAG. Spark-free (it is the *producer* of
+raw files), but the files it writes are real pipeline inputs:
+
+- schema is exactly ``lakehouse.pipeline.ORDERS_SCHEMA`` (plus a matching
+  order_items file in the items schema), so the downstream Spark job can
+  ingest them unchanged — the round-1 version wrote 3 hardcoded rows in
+  an incompatible schema on every run;
+- order_ids are unique across runs (a small state file in the landing
+  dir tracks the next id), so re-running the DAG lands *new* orders,
+  never duplicates of the same batch;
+- ``total_amount`` is the sum of the batch's item lines for that order,
+  so Gold's line_total reconciliation holds for Airflow-landed data too.
+
+Customers cycle through the reference customers (501-520) and products
+through the reference products (1-20) that the consumer job seeds into
+Bronze; see ``lakehouse.airflow_job``.
 """
 
 import csv
+import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, timedelta
 from pathlib import Path
+
+STATE_FILE = ".batch_state.json"
+BASE_DAY = date(2024, 4, 1)
+ORDERS_PER_BATCH = 24
+
+
+def _price(product_id: int) -> float:
+    return round(9.99 + product_id * 3.5, 2)
 
 
 def append_batch(landing_dir: Path) -> Path:
     landing_dir.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now(timezone.utc)
-    batch_file = landing_dir / f"orders_batch_{ts:%Y%m%dT%H%M%S%f}.csv"
-    rows = [
-        {"order_id": 900001, "customer_id": 501, "total_amount": "129.99", "order_ts": ts.isoformat()},
-        {"order_id": 900002, "customer_id": 502, "total_amount": "59.50", "order_ts": ts.isoformat()},
-        {"order_id": 900003, "customer_id": 503, "total_amount": "249.00", "order_ts": ts.isoformat()},
-    ]
+    state_path = landing_dir / STATE_FILE
+    state = (json.loads(state_path.read_text()) if state_path.exists()
+             else {"next_order_id": 900001, "next_item_id": 1, "batch_no": 0})
+    state["batch_no"] += 1
+    day = BASE_DAY + timedelta(days=state["batch_no"] - 1)
+
+    orders, items = [], []
+    for i in range(ORDERS_PER_BATCH):
+        oid = state["next_order_id"]
+        state["next_order_id"] += 1
+        n_items = 1 + (oid % 2)
+        total = 0.0
+        for k in range(n_items):
+            pid = (oid + k) % 20 + 1
+            qty = 1 + (oid % 3)
+            price = _price(pid)
+            total += qty * price
+            items.append({
+                "item_id": state["next_item_id"], "order_id": oid,
+                "product_id": pid, "quantity": qty,
+                "unit_price": f"{price:.2f}"})
+            state["next_item_id"] += 1
+        orders.append({
+            "order_id": oid,
+            "customer_id": 501 + (oid % 20),
+            "order_ts": f"{day.isoformat()} {8 + (i % 10):02d}:15:00",
+            "status": "PAID",
+            "total_amount": f"{total:.2f}",
+            "source_row_no": i + 1})
+
+    batch_file = landing_dir / f"orders_batch_{state['batch_no']:04d}.csv"
     with batch_file.open("w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(fh, fieldnames=list(orders[0].keys()))
         writer.writeheader()
-        writer.writerows(rows)
-    total_files = len(list(landing_dir.glob("orders_batch_*.csv")))
-    print(f"wrote batch file: {batch_file}")
-    print(f"rows in this batch: {len(rows)}")
-    print(f"total batch files in landing zone: {total_files}")
+        writer.writerows(orders)
+    items_file = landing_dir / f"order_items_batch_{state['batch_no']:04d}.csv"
+    with items_file.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
+        writer.writeheader()
+        writer.writerows(items)
+    state_path.write_text(json.dumps(state))
+    print(f"wrote batch file: {batch_file} ({len(orders)} orders, "
+          f"{len(items)} items, day {day})")
     return batch_file
 
 

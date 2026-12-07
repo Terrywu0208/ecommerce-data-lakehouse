@@ -8,5 +8,7 @@ data/
 # Large binaries fetched by curl (see README "Fetching the jars and MinIO"):
 infra/minio/
 infra/jars/*.jar
+infra/jre/
 airflow/airflow.db
 airflow/logs/
+.env*

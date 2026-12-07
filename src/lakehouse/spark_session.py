@@ -58,14 +58,29 @@ _SPARK_LOCAL_DIR = str(_REPO_DIR / "data" / "spark-tmp")
 #      (plain HttpURLConnection to 127.0.0.1 returns -1 instantly, while
 #      [::1] returns 200) — the same issue that pins Spark RPC to [::1].
 # MinIO must listen on both stacks (started with --address :9000).
-MINIO_ENDPOINT = "http://[::1]:9000"
-MINIO_ACCESS_KEY = "minioadmin"
-MINIO_SECRET_KEY = "minioadmin"
+MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT", "http://[::1]:9000")
+MINIO_ACCESS_KEY = os.environ.get("MINIO_ACCESS_KEY", "minioadmin")
+MINIO_SECRET_KEY = os.environ.get("MINIO_SECRET_KEY", "minioadmin")
+
+_DELTA_JAR_NAMES = [
+    "delta-spark_2.12-3.2.0.jar", "delta-storage-3.2.0.jar",
+    "delta-kernel-api-3.2.0.jar", "delta-kernel-defaults-3.2.0.jar",
+]
+_S3A_JAR_NAMES = ["hadoop-aws-3.3.4.jar", "aws-java-sdk-bundle-1.12.262.jar"]
+
+
+def _require_jars(names: list[str]) -> None:
+    missing = [n for n in names if not (_JARS_DIR / n).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"missing jars in {_JARS_DIR}: {missing}. "
+            "Run scripts/fetch_deps.sh first (see README quick start).")
 
 
 def get_spark(app_name: str = "lakehouse", master: str = "local[2]",
               driver_memory: str = "1500m", s3a: bool = False,
               extra_conf: dict[str, str] | None = None) -> SparkSession:
+    _require_jars(_DELTA_JAR_NAMES + (_S3A_JAR_NAMES if s3a else []))
     if s3a:
         # Strip the sandbox's egress-proxy env vars before the driver JVM
         # starts: AWS SDK v1 honors them and would route loopback S3A

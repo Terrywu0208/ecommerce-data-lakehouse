@@ -25,6 +25,20 @@ the Spark event log of the baseline build application.
 - input read: 1213.2 MB
 - spill: 0.0 MB
 
+> **Correction (round-1 review):** the application above builds FOUR
+> steps, including `silver_part` — a second, partitioned copy of Silver
+> that exists only for the benchmarks. The production pipeline path
+> (bronze → silver → gold) accounts for **353.2 MB** of the shuffle
+> (0 + 164.2 + 189.0 per the table below) and 882.3 MB of input; the
+> 539.8 MB figure is the whole benchmark application, extra copy
+> included, and should not be quoted as the pipeline's shuffle. The
+> per-step attribution (tasks finishing inside each step's wall-clock
+> window) also sums to slightly less than the application totals —
+> tasks straddling a window boundary are counted in the totals but in
+> no step. Stage names in the hottest-stages table are as the event
+> log records them (`save at <unknown>:0` = a Delta write stage; the
+> step column of the per-step table is the reliable attribution).
+
 ## Per-step task-metric attribution (tasks finishing in step window)
 
 | step | tasks | exec s | shuffle w MB | shuffle r MB | input MB | spill MB |

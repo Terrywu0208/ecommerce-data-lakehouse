@@ -1,0 +1,15 @@
+Round-1 review fix — live re-proof, 2026-12-06 (Airflow 3.4 standalone, LocalExecutor)
+DAGs at dags.git commit 58a14fe (real pipeline-schema batches; consumer runs lakehouse.airflow_job)
+
+('ingest_orders', 'manual__2026-12-06T11:50:58.199827+00:00', 'success')
+('build_gold', 'asset_triggered__2026-12-06T11:51:06.234028+00:00_v50zyIwt', 'success')
+('ingest_orders', 'manual__2026-12-06T11:53:00.570042+00:00', 'success')
+('build_gold', 'asset_triggered__2026-12-06T11:53:02.005354+00:00_iVHW8QWV', 'running')
+
+Note: the second build_gold run (11:53:02) was interrupted by a sandbox
+service restart that killed the Airflow processes mid-job; it is shown
+as 'running' in the metadata DB for that reason. The first cycle is the
+complete proof: producer success -> asset event -> consumer success,
+with the consumer's Spark job report in 16_round1_job_report.txt.
+Two-batch accumulation (48 orders) is covered by
+tests/test_airflow_job.py against the same job code.

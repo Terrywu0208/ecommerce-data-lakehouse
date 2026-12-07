@@ -8,7 +8,6 @@ rows carry their codes.
 
 import csv
 from datetime import date
-from pathlib import Path
 
 import pytest
 from pyspark.sql import functions as F

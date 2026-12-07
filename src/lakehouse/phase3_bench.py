@@ -238,7 +238,6 @@ def gold_ab(variants: list[str], runs: int = 3) -> dict:
                           extra_conf={**_eventlog_conf(f"gold-{variant}"),
                                       **confs[variant]})
         out_path = str(ROOT / f"gold-{variant}")
-        windows = []
 
         def build():
             df = _gold_build_df(spark, p, variant in ("broadcast", "tuned"))

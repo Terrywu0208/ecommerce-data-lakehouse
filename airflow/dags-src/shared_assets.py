@@ -21,9 +21,11 @@ from airflow.sdk import Asset
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AIRFLOW_DIR = REPO_ROOT / "airflow"
 LANDING_DIR = AIRFLOW_DIR / "data" / "landing"
+WAREHOUSE_DIR = AIRFLOW_DIR / "data" / "warehouse"
 GOLD_MARKER_DIR = AIRFLOW_DIR / "data" / "gold_triggered"
 
-# Logical dataset representing the Silver orders Delta table produced by the
-# Phase 1 Medallion pipeline (data/warehouse/silver/orders). Phase 2 keeps the
-# producer task Spark-free; the asset URI is the contract, not the payload.
+# Logical dataset representing the Silver orders Delta table. Since the
+# round-1 review fix, the producer lands real pipeline-schema batches and
+# the consumer runs the real Spark job (lakehouse.airflow_job) that
+# ingests them into Silver and rebuilds Gold in WAREHOUSE_DIR.
 SILVER_ORDERS_ASSET = Asset("delta://silver/orders")

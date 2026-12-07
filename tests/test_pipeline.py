@@ -7,14 +7,12 @@ files (never built from Python lists) — the pipeline only ever touches files.
 
 import glob
 import json
-from pathlib import Path
 
 import pytest
 from pyspark.sql import functions as F
 
 from lakehouse.generate_data import generate_all
-from lakehouse.pipeline import (apply_delta_merge, clean_delta_feed,
-                                run_pipeline)
+from lakehouse.pipeline import apply_delta_merge, clean_delta_feed, run_pipeline
 from lakehouse.spark_session import get_spark
 
 ORDERS_PER_DAY = 200
@@ -94,6 +92,28 @@ def test_merge_upsert(spark, fixture):
     row = merged.filter(F.col("order_id") == sample_id).collect()[0]
     assert row["status"] == delta_by_id[sample_id]["status"]
     assert row["total_amount"] == delta_by_id[sample_id]["total_amount"]
+
+
+def test_dq_catches_unparseable_ts_and_null_amount(spark, tmp_path):
+    """Regression (round-1 review): DQX range checks pass on NULL input,
+    so without explicit not-null rules an unparseable timestamp or a
+    missing amount would silently land in Silver."""
+    from lakehouse.dq import apply_rules
+    from lakehouse.pipeline import ORDERS_SCHEMA, _read_csv
+    csv_path = tmp_path / "edge.csv"
+    csv_path.write_text(
+        "order_id,customer_id,order_ts,status,total_amount,source_row_no\n"
+        "1,10,2024-03-01 10:00:00,PAID,50.0,1\n"
+        "2,10,not-a-date,PAID,60.0,2\n"
+        "3,10,2024-03-01 11:00:00,PAID,,3\n")
+    raw = _read_csv(spark, str(csv_path), ORDERS_SCHEMA)
+    typed = raw.withColumn("order_ts", F.to_timestamp("order_ts"))
+    valid, bad = apply_rules(typed)
+    assert valid.count() == 1
+    assert bad.count() == 2
+    rules = {r for row in bad.collect() for r in row["dq_failures"]}
+    assert "order_ts_not_null" in rules
+    assert "amount_not_null" in rules
 
 
 def test_gold_obt_reconciles_with_silver(spark, counts, fixture):

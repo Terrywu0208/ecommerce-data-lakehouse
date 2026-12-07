@@ -32,7 +32,18 @@ UNIQUE_RULE = "order_id_not_unique"
 def row_checks() -> list[tuple[str, "F.Column"]]:
     """Declarative row-level rules: (rule name, DQX check column)."""
     return [
+        # A NULL order_id would pass the uniqueness window below (all
+        # NULLs partition together, first copy kept) and could then
+        # never MERGE-match; quarantine it explicitly (round-2 fix).
+        ("order_id_not_null", cf.is_not_null("order_id")),
         ("customer_id_not_null", cf.is_not_null("customer_id")),
+        # Explicit null guards first: DQX range/comparison checks return
+        # NULL (= "pass" in this split) for NULL input, so without these
+        # two rules a row with an unparseable timestamp (to_timestamp ->
+        # NULL) or a missing amount would silently pass into Silver.
+        # (Round-1 review fix; regression-tested in test_pipeline.py.)
+        ("order_ts_not_null", cf.is_not_null("order_ts")),
+        ("amount_not_null", cf.is_not_null("total_amount")),
         ("amount_not_negative",
          cf.is_not_less_than("total_amount", limit=0)),
         ("order_ts_in_range",

@@ -2,15 +2,18 @@
 and cross-layer reconciliation (incl. catching a dropped batch)."""
 
 import shutil
-from pathlib import Path
 
 import pytest
 from pyspark.sql import functions as F
 
-from lakehouse.cdc import (apply_customers_cdc_scd2, apply_orders_cdc,
-                           build_customer_scd2_initial, read_orders_cdc)
-from lakehouse.generate_data import generate_all
+from lakehouse.cdc import (
+    apply_customers_cdc_scd2,
+    apply_orders_cdc,
+    build_customer_scd2_initial,
+    read_orders_cdc,
+)
 from lakehouse.gen_phase2 import generate_cdc
+from lakehouse.generate_data import generate_all
 from lakehouse.pipeline import run_pipeline
 from lakehouse.reconcile import ReconciliationError, reconcile
 from lakehouse.spark_session import get_spark
@@ -86,6 +89,42 @@ def test_customers_scd2_keeps_history(spark, fixture):
     assert bad == 0
 
 
+def test_customers_scd2_reapply_is_idempotent(spark, fixture):
+    """Regression (round-1 review): re-delivering the same CDC feed must
+    not expire-and-reappend — history and current versions stay put."""
+    target = str(fixture["base"] / "customers_scd2_idem")
+    build_customer_scd2_initial(
+        spark, str(fixture["raw"] / "customers" / "customers.csv"), target)
+    feed = str(fixture["cdc_dir"] / "customers_cdc.csv")
+    apply_customers_cdc_scd2(spark, target, feed)
+    n_after_first = spark.read.format("delta").load(target).count()
+    stats2 = apply_customers_cdc_scd2(spark, target, feed)
+    table = spark.read.format("delta").load(target)
+    assert stats2["customers_changed"] == 0
+    assert table.count() == n_after_first
+    bad = (table.filter(F.col("is_current"))
+           .groupBy("customer_id").count().filter(F.col("count") != 1).count())
+    assert bad == 0
+
+
+def test_customers_scd2_delete_expires_without_new_version(spark, fixture,
+                                                          tmp_path):
+    target = str(fixture["base"] / "customers_scd2_del")
+    build_customer_scd2_initial(
+        spark, str(fixture["raw"] / "customers" / "customers.csv"), target)
+    feed = tmp_path / "customers_cdc_delete.csv"
+    feed.write_text(
+        "customer_id,customer_name,email,country,signup_date,op,event_ts\n"
+        "1,,,,,D,2024-06-01 00:00:00\n")
+    stats = apply_customers_cdc_scd2(spark, target, str(feed))
+    assert stats["customers_deleted"] == 1
+    table = spark.read.format("delta").load(target)
+    rows = table.filter(F.col("customer_id") == 1).collect()
+    assert len(rows) == 1  # expired in place, no new version appended
+    assert rows[0]["is_current"] is False
+    assert rows[0]["expiry_date"] is not None
+
+
 def test_reconcile_passes_on_full_pipeline(spark, fixture):
     report = reconcile(spark, fixture["raw"], fixture["wh"])
     assert report["ok"] is True
@@ -104,3 +143,70 @@ def test_reconcile_catches_dropped_batch(spark, fixture, tmp_path):
     # reconcile the partial warehouse against the FULL source: must fail
     with pytest.raises(ReconciliationError):
         reconcile(spark, fixture["raw"], partial_wh)
+
+
+def test_customers_scd2_delete_wins_over_earlier_insert_same_feed(
+        spark, fixture, tmp_path):
+    """Regression (round-2 review): the latest event per customer across
+    ALL ops decides. An earlier insert in the same feed must not
+    resurrect a customer whose latest event is a delete."""
+    target = str(fixture["base"] / "customers_scd2_crossop")
+    build_customer_scd2_initial(
+        spark, str(fixture["raw"] / "customers" / "customers.csv"), target)
+    feed = tmp_path / "customers_cdc_crossop.csv"
+    feed.write_text(
+        "customer_id,customer_name,email,country,signup_date,op,event_ts\n"
+        "1,Name One,one@example.com,ZZ,2020-01-01,U,2024-05-01 00:00:00\n"
+        "1,,,,,D,2024-06-01 00:00:00\n")
+    stats = apply_customers_cdc_scd2(spark, target, str(feed))
+    assert stats["customers_changed"] == 0
+    assert stats["customers_deleted"] == 1
+    table = spark.read.format("delta").load(target)
+    rows = table.filter(F.col("customer_id") == 1).collect()
+    assert len(rows) == 1  # original version, expired; no resurrection
+    assert rows[0]["is_current"] is False
+
+
+def test_customers_scd2_stale_delete_is_skipped(spark, fixture, tmp_path):
+    """Regression (round-2 review): a delete dated on/before the current
+    version's effective_date must not expire the newer version (that
+    produced expiry_date < effective_date)."""
+    target = str(fixture["base"] / "customers_scd2_staledel")
+    build_customer_scd2_initial(
+        spark, str(fixture["raw"] / "customers" / "customers.csv"), target)
+    feed = tmp_path / "customers_cdc_stale_delete.csv"
+    feed.write_text(
+        "customer_id,customer_name,email,country,signup_date,op,event_ts\n"
+        "1,,,,,D,2023-06-01 00:00:00\n")  # before initial effective 2024-01-01
+    stats = apply_customers_cdc_scd2(spark, target, str(feed))
+    assert stats["customers_deleted"] == 0
+    table = spark.read.format("delta").load(target)
+    row = table.filter(F.col("customer_id") == 1).collect()[0]
+    assert row["is_current"] is True
+    assert row["expiry_date"] is None
+
+
+def test_customers_scd2_stale_update_after_delete_does_not_resurrect(
+        spark, fixture, tmp_path):
+    """Regression (round-3 review): a stale, never-applied update dated
+    inside an expired version's interval, delivered AFTER a delete, must
+    be skipped — the current-version guard alone passed it because a
+    deleted customer has no current version."""
+    target = str(fixture["base"] / "customers_scd2_stale_after_del")
+    build_customer_scd2_initial(
+        spark, str(fixture["raw"] / "customers" / "customers.csv"), target)
+    delete_feed = tmp_path / "cdc_del_first.csv"
+    delete_feed.write_text(
+        "customer_id,customer_name,email,country,signup_date,op,event_ts\n"
+        "1,,,,,D,2024-06-01 00:00:00\n")
+    apply_customers_cdc_scd2(spark, target, str(delete_feed))
+    stale_feed = tmp_path / "cdc_stale_u.csv"
+    stale_feed.write_text(
+        "customer_id,customer_name,email,country,signup_date,op,event_ts\n"
+        "1,Name One,one@example.com,ZZ,2020-01-01,U,2024-03-01 00:00:00\n")
+    stats = apply_customers_cdc_scd2(spark, target, str(stale_feed))
+    assert stats["customers_changed"] == 0
+    table = spark.read.format("delta").load(target)
+    rows = table.filter(F.col("customer_id") == 1).collect()
+    assert len(rows) == 1
+    assert rows[0]["is_current"] is False  # still deleted, not resurrected

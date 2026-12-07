@@ -1,0 +1,16 @@
+[project]
+name = "lakehouse-repro"
+version = "0.3.0"
+description = "Local, open-source e-commerce data lakehouse: Spark + Delta Lake Medallion, CDC/SCD2, reconciliation, Airflow Assets — with profile-first performance measurement."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]  # long benchmark tables/strings are intentional in places
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

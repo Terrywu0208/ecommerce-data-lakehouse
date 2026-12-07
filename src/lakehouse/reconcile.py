@@ -50,8 +50,29 @@ def reconcile(spark: SparkSession, raw_dir: str | Path,
         "gold_distinct_orders": _count_sum(
             obt.select("order_id", "total_amount").dropDuplicates(["order_id"])),
     }
+    # Gold line-level check: sum(line_total) over the OBT must equal the
+    # sum over Silver orders of their items' line totals — computed here
+    # directly from Bronze items joined to Silver, so a join fan-out in
+    # build_gold (which the distinct-orders check above masks by
+    # construction) shows up as a mismatch.
+    items = spark.read.format("delta").load(p["bronze_items"])
+    expected_lines = (items.join(silver.select("order_id"), "order_id")
+                      .withColumn("lt", F.round(
+                          F.col("quantity") * F.col("unit_price"), 2)))
+    exp = expected_lines.agg(F.count("*").alias("n"),
+                             F.round(F.sum("lt"), 2).alias("amt")).collect()[0]
+    got = obt.agg(F.count("*").alias("n"),
+                  F.round(F.sum("line_total"), 2).alias("amt")).collect()[0]
+    layers["gold_lines"] = (got["n"], float(got["amt"] or 0.0))
+    layers["expected_lines"] = (exp["n"], float(exp["amt"] or 0.0))
     checks = {
-        "source==bronze": layers["source"] == layers["bronze"],
+        "source==bronze": (
+            layers["source"][0] == layers["bronze"][0]
+            and abs(layers["source"][1] - layers["bronze"][1]) <= TOL),
+        "gold_lines==silver_items_lines": (
+            layers["gold_lines"][0] == layers["expected_lines"][0]
+            and abs(layers["gold_lines"][1]
+                    - layers["expected_lines"][1]) <= TOL),
         "bronze==silver+quarantine": (
             layers["bronze"][0]
             == layers["silver"][0] + layers["quarantine"][0]
