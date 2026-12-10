@@ -30,4 +30,5 @@ jobs:
             tests/test_pipeline.py tests/test_phase3_perf.py \
             tests/test_phase2_cdc.py tests/test_phase2_backfill.py \
             tests/test_airflow_job.py tests/test_phase2_partitioned.py \
-            tests/test_phase2_schema.py tests/test_phase2_skew_compaction.py -q
+            tests/test_phase2_schema.py tests/test_phase2_skew_compaction.py \
+            tests/test_phase4_hardening.py -q
